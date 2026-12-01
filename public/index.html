@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SỔ TAY QUẢN LÝ DỰ ÁN BESS</title>
+    <style>
+        :root {
+            --primary: #CE1628;
+            --primary-dark: #A0101E;
+            --secondary: #003366;
+            --secondary-dark: #001F3F;
+            --accent: #F3C108;
+            --bg-body: #F4F7FA;
+            --bg-card: #FFFFFF;
+            --text-main: #1A202C;
+            --text-muted: #4A5568;
+            --border-color: #CBD5E0;
+            --success: #1E7E34;
+            --success-bg: #E6F4EA;
+            --warning: #B7791F;
+            --warning-bg: #FEF7E0;
+            --danger: #C53030;
+            --danger-bg: #FCE8E6;
+            --info-bg: #EBF4FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: #FFFFFF;
+            padding: 15px 28px;
+            border-bottom: 4px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .header-title h1 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .header-title p {
+            font-size: 13px;
+            color: #E2E8F0;
+            font-weight: 400;
+            margin-top: 3px;
+        }
+
+        .header-badge {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 6px 14px;
+            border-radius: 5px;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .header-badge strong {
+            color: var(--accent);
+            display: block;
+            font-size: 13px;
+        }
+
+        /* NAVIGATION TABS */
+        .nav-tabs {
+            display: flex;
+            background-color: #FFFFFF;
+            padding: 0 16px;
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 11px 13px;
+            border: none;
+            background: none;
+            font-size: 12.8px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background-color: #F8FAFC;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: #FFF5F5;
+        }
+
+        .tab-num {
+            background-color: var(--secondary);
+            color: #FFF;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .tab-btn.active .tab-num {
+            background-color: var(--primary);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1540px;
+            margin: 18px auto;
+            padding: 0 18px 40px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* GRID & CARDS */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .grid-sidebar { display: grid; grid-template-columns: 430px 1fr; gap: 20px; }
+
+        @media (max-width: 1100px) {
+            .grid-2, .grid-3, .grid-4, .grid-sidebar { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            padding: 16px 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            margin-bottom: 18px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #EDF2F7;
+            padding-bottom: 9px;
+            margin-bottom: 14px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .card-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* KPI BOXES */
+        .kpi-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--secondary);
+            border-radius: 7px;
+            padding: 12px 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .kpi-card.primary-kpi { border-top-color: var(--primary); }
+        .kpi-card.success-kpi { border-top-color: var(--success); }
+        .kpi-card.accent-kpi { border-top-color: #D69E2E; }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .kpi-value {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 4px 0 2px;
+        }
+
+        .kpi-card.primary-kpi .kpi-value { color: var(--primary); }
+        .kpi-card.success-kpi .kpi-value { color: var(--success); }
+
+        .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+
+        /* FORMS & INPUTS */
+        .form-group { margin-bottom: 11px; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            align-items: center;
+            gap: 10px;
+            padding: 5.5px 0;
+            border-bottom: 1px dashed #E2E8F0;
+        }
+        .form-row:last-child { border-bottom: none; }
+
+        .form-label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+        .form-label small { display: block; font-weight: 400; color: var(--text-muted); font-size: 11px; }
+
+        .input-wrapper { display: flex; align-items: center; gap: 6px; }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #A0AEC0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+            background-color: #FFFBEB;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 2px rgba(206, 22, 40, 0.12);
+        }
+
+        .unit-badge { font-size: 11.5px; font-weight: 600; color: var(--text-muted); min-width: 48px; text-align: left; }
+
+        /* TABLES */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; background: #FFFFFF; }
+        th {
+            background-color: var(--secondary);
+            color: #FFFFFF;
+            font-weight: 600;
+            text-align: left;
+            padding: 9px 11px;
+            border: 1px solid #1A365D;
+            white-space: nowrap;
+        }
+        td { padding: 8px 11px; border: 1px solid var(--border-color); vertical-align: top; }
+        tr:nth-child(even) td { background-color: #F8FAFC; }
+        tr:hover td { background-color: #EDF2F7; }
+
+        .num-col { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+        /* BADGES */
+        .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #F5C6CB; }
+        .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid #C3E6CB; }
+        .badge-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid #FFEEBA; }
+        .badge-info { background: var(--info-bg); color: var(--secondary); border: 1px solid #B8DAFF; }
+
+        /* BUTTONS */
+        .btn-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn {
+            padding: 6px 13px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-primary { background-color: var(--primary); color: #FFFFFF; }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .btn-secondary { background-color: var(--secondary); color: #FFFFFF; }
+        .btn-secondary:hover { background-color: #002244; }
+        .btn-outline { background-color: #FFFFFF; border-color: var(--secondary); color: var(--secondary); }
+        .btn-outline:hover { background-color: var(--info-bg); }
+
+        /* CALLOUT */
+        .callout {
+            background-color: var(--info-bg);
+            border-left: 4px solid var(--secondary);
+            padding: 11px 15px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+        .callout.callout-warn { background-color: var(--warning-bg); border-left-color: #D69E2E; }
+        .callout.callout-danger { background-color: var(--danger-bg); border-left-color: var(--primary); }
+
+        /* ARCH DIAGRAM */
+        .arch-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E0;
+            border-radius: 6px;
+            padding: 14px;
+            margin: 12px 0;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .arch-node {
+            flex: 1;
+            min-width: 120px;
+            background: #FFFFFF;
+            border: 2px solid var(--secondary);
+            border-radius: 5px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .arch-node.highlight { border-color: var(--primary); background-color: #FFF5F5; }
+        .arch-node h4 { font-size: 13px; color: var(--secondary); margin-bottom: 3px; }
+        .arch-node.highlight h4 { color: var(--primary); }
+        .arch-node p { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+        .arch-arrow { font-size: 18px; font-weight: bold; color: var(--primary); }
+
+        /* CHECKLIST */
+        .chk-row.checked td { background-color: #F0FFF4 !important; }
+        .chk-box { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+        .progress-container {
+            width: 100%;
+            background-color: #E2E8F0;
+            border-radius: 5px;
+            height: 20px;
+            overflow: hidden;
+            margin: 8px 0;
+            border: 1px solid #CBD5E0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--success));
+            color: #FFF;
+            text-align: center;
+            line-height: 18px;
+            font-size: 11.5px;
+            font-weight: 700;
+            transition: width 0.3s ease;
+        }
+
+        /* USE CASE BOX */
+        .use-case-box {
+            border: 1.5px solid #CBD5E0;
+            border-radius: 6px;
+            padding: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #FFFFFF;
+        }
+        .use-case-box:hover {
+            border-color: var(--primary);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        .use-case-box.active {
+            border-color: var(--primary);
+            background-color: #FFF9F9;
+            box-shadow: 0 3px 10px rgba(206,22,40,0.1);
+        }
+        .use-case-box h3 {
+            font-size: 14px;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .use-case-box.active h3 { color: var(--primary); }
+
+        /* PRINT STYLES FOR TAB 9 */
+        @media print {
+            body { background: #FFFFFF; font-size: 11px; color: #000; }
+            header, .nav-tabs, .btn-bar, .no-print { display: none !important; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .tab-content { display: none !important; }
+            #tab9 { display: block !important; }
+            .card { box-shadow: none; border: 1px solid #888; margin-bottom: 10px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <h1>HỆ THỐNG THẨM ĐỊNH KỸ THUẬT - KINH TẾ & QUẢN TRỊ ĐẤU THẦU DỰ ÁN BESS</h1>
+        <p>Tài liệu Khuyến cáo & Công cụ Tính toán dành cho Cán bộ Quản lý Dự án (PM) và Hội đồng Thẩm định</p>
+    </div>
+    <div class="header-badge">
+        <strong>SỔ TAY QUẢN LÝ DỰ ÁN BESS</strong>        
+    </div>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab1')">
+        <span class="tab-num">1</span> Tổng quan & 4 Trục Thiết kế
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab2')">
+        <span class="tab-num">2</span> Cấu hình theo Mục tiêu
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab3')">
+        <span class="tab-num">3</span> Định cỡ Kỹ thuật (Pin & PCS)
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab4')">
+        <span class="tab-num">4</span> Tài chính & Hệ số DSCR
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab5')">
+        <span class="tab-num">5</span> Danh mục Kiểm tra Kỹ thuật
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab6')">
+        <span class="tab-num">6</span> Khuyến cáo Soạn thảo HSMT
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab7')">
+        <span class="tab-num">7</span> Thẩm định & Đánh giá HSDT
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab8')">
+        <span class="tab-num">8</span> Nghiệm thu FAT/SAT & Mô hình
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab9')">
+        <span class="tab-num">9</span> Báo cáo Tóm tắt Khả thi (A4)
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab10')">
+        <span class="tab-num">10</span> Tiêu chuẩn & Căn cứ Tham chiếu
+    </button>
+</nav>
+
+<div class="container">
+
+    <!-- ==========================================
+         TAB 1: TỔNG QUAN QUẢN LÝ DỰ ÁN & 4 TRỤC THIẾT KẾ
+         ========================================== -->
+    <div id="tab1" class="tab-content active">
+        <div class="callout callout-danger">
+            <strong>Khuyến cáo Trọng tâm đối với Quản lý Dự án:</strong> Rủi ro phát sinh chi phí hoặc chậm tiến độ trong dự án BESS chủ yếu bắt nguồn từ sự thiếu đồng bộ trong khâu lập Yêu cầu Kỹ thuật (Technical Specification): xác định dung lượng theo đầu cực một chiều (DC Nameplate) thay vì điện năng xoay chiều hữu dụng tại điểm đấu nối (AC POI); định cỡ công suất biểu kiến của bộ biến đổi (<i>S</i><sub>PCS</sub>) không dự phòng cho nhu cầu công suất phản kháng (<i>Q</i>); thiếu quy định bản quyền phần mềm điều khiển (Droop, FRT) và không ràng buộc nghĩa vụ bàn giao mô hình toán học hệ thống điện (ETAP/PSS/E/PSCAD).
+        </div>
+
+        <div class="grid-3">
+            <div class="kpi-card primary-kpi">
+                <div class="kpi-label">Nguyên tắc Quản trị 1</div>
+                <div class="kpi-value">Xác lập tại AC POI</div>
+                <div class="kpi-sub">Quy định sản lượng điện năng xả hữu dụng tại thanh cái xoay chiều trung/cao áp sau khi trừ giới hạn SoC, tổn hao RTE, tự dùng HVAC và độ suy giảm SoH.</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Nguyên tắc Quản trị 2</div>
+                <div class="kpi-value">Tỷ lệ <i>S</i><sub>PCS</sub> / <i>P</i> &ge; 1.15</div>
+                <div class="kpi-sub">Công suất biểu kiến <i>S</i><sub>PCS</sub> (MVA) cần thiết kế lớn hơn công suất tác dụng <i>P</i><sub>rated</sub> (MW) để duy trì khả năng phát vô công hỗ trợ điện áp mà không bị giới hạn dòng (Clipping).</div>
+            </div>
+            <div class="kpi-card success-kpi">
+                <div class="kpi-label">Nguyên tắc Quản trị 3</div>
+                <div class="kpi-value">Chế tài LDs & Mô hình</div>
+                <div class="kpi-sub">Thiết lập mức bồi thường thiệt hại định trước (Liquidated Damages) gắn với chỉ số RTE, Availability và yêu cầu đính kèm mô hình mô phỏng ngay trong HSDT.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">PHÂN TÍCH TƯƠNG TÁC 4 TRỤC THIẾT KẾ KIẾN TRÚC HỆ THỐNG BESS</div>
+                <span class="badge badge-info">Thay đổi tham số trên từng trục để tra cứu khuyến nghị</span>
+            </div>
+            <div class="grid-4">
+                <div class="form-group">
+                    <label class="form-label">Trục [A] Vị trí ghép nối (Coupling)</label>
+                    <select id="ax_coupling" onchange="updateArchGuide()">
+                        <option value="AC">AC-Coupled (Ghép nối phía xoay chiều)</option>
+                        <option value="DC">DC-Coupled (Ghép nối phía một chiều)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Trục [B] Cấu trúc biến đổi (Conversion)</label>
+                    <select id="ax_conversion" onchange="updateArchGuide()">
+                        <option value="Single">Single-stage (1 cấp biến đổi DC/AC)</option>
+                        <option value="Double">Double-stage (2 cấp biến đổi DC/DC + DC/AC)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Trục [C] Phương thức điều khiển (Control)</label>
+                    <select id="ax_control" onchange="updateArchGuide()">
+                        <option value="GFL">Grid-Following (Bám lưới - GFL)</option>
+                        <option value="GFM">Grid-Forming (Tạo lưới / VSG - GFM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Trục [D] Phân bổ phần cứng (Distribution)</label>
+                    <select id="ax_dist" onchange="updateArchGuide()">
+                        <option value="Modular">Distributed / AC-Parallel (Phân tán)</option>
+                        <option value="Central">Centralized (PCS Tập trung)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="arch_visual" class="arch-diagram"></div>
+
+            <div class="grid-2" style="margin-top: 12px;">
+                <div class="callout" id="arch_pros" style="margin-bottom:0;"></div>
+                <div class="callout callout-warn" id="arch_cons" style="margin-bottom:0;"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">ĐỐI SÁNH ĐẶC TÍNH KỸ THUẬT - KINH TẾ CÁC CÔNG NGHỆ PIN LƯU TRỮ</div>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tiêu chí Đánh giá</th>
+                            <th>Pin LFP (LiFePO4)</th>
+                            <th>Pin NMC (LiNiMnCoO2)</th>
+                            <th>Pin dòng chảy Vanadium (VRFB)</th>
+                            <th>Pin Ion Natri (Na-ion)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mật độ năng lượng & Bố trí</strong></td>
+                            <td>Trung bình - Cao (Container 20ft tiêu chuẩn đạt 3.7 - 5.0 MWh)</td>
+                            <td>Cao (Tiết kiệm diện tích mặt bằng 20-30% so với LFP)</td>
+                            <td>Thấp (Yêu cầu diện tích lớn cho hệ thống bồn chứa chất điện phân)</td>
+                            <td>Trung bình - Thấp (Yêu cầu diện tích lớn hơn LFP khoảng 30%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hiệu suất khứ hồi (RTE tại POI)</strong></td>
+                            <td><span class="badge badge-success">86% - 90%</span></td>
+                            <td><span class="badge badge-success">88% - 91%</span></td>
+                            <td><span class="badge badge-warning">68% - 75%</span> (Tổn hao bơm tuần hoàn)</td>
+                            <td><span class="badge badge-info">82% - 86%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tuổi thọ chu kỳ (Cycle Life)</strong></td>
+                            <td>6.000 - 8.000 chu kỳ (Tại 0.5C, 80% DoD)</td>
+                            <td>3.500 - 5.000 chu kỳ</td>
+                            <td>&gt; 15.000 - 20.000 chu kỳ (Độ bền điện cực cao)</td>
+                            <td>4.000 - 6.000 chu kỳ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mức độ ổn định nhiệt (Thermal Stability)</strong></td>
+                            <td><strong>Cao</strong> (Cấu trúc tinh thể Olivine bền vững, ngưỡng phân hủy nhiệt cao)</td>
+                            <td><strong>Trung bình</strong> (Phân hủy nhiệt ở &gt;150&deg;C giải phóng O2, yêu cầu kiểm soát nhiệt nghiêm ngặt)</td>
+                            <td><strong>Rất cao</strong> (Dung dịch điện phân gốc nước, không có nguy cơ thoát nhiệt cháy nổ)</td>
+                            <td><strong>Cao</strong> (Hoạt động tốt ở nhiệt độ thấp, cho phép xả về 0V khi vận chuyển)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Khuyến nghị Ứng dụng</strong></td>
+                            <td><strong>Tiêu chuẩn cơ sở</strong> cho các dự án BESS quy mô lưới điện (chu kỳ 1 - 4 giờ)</td>
+                            <td>Chỉ xem xét khi diện tích mặt bằng hoặc tải trọng công trình bị giới hạn nghiêm ngặt</td>
+                            <td>Phù hợp cho dự án lưu trữ thời lượng dài (&gt; 6 - 8 giờ), tần suất nạp/xả liên tục</td>
+                            <td>Tiềm năng thay thế trong tương lai khi chuỗi cung ứng đạt quy mô thương mại lớn</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: KHUYẾN NGHỊ CẤU HÌNH THEO MỤC TIÊU VẬN HÀNH
+         ========================================== -->
+    <div id="tab2" class="tab-content">
+        <div class="callout callout-warn">
+            <strong>Định hướng Lựa chọn Cấu hình:</strong> Thiết kế hệ thống BESS cần xuất phát từ nhiệm vụ vận hành chủ đạo trên lưới điện. Hệ thống phục vụ <strong>San tải (Peak Shaving)</strong> ưu tiên tối ưu hóa dung lượng năng lượng <i>E</i> (MWh) và suất đầu tư chuỗi pin; hệ thống <strong>Điều tần (Frequency Regulation)</strong> ưu tiên tốc độ đáp ứng công suất và chiến lược giữ trạng thái nạp trung tính (SoC 50%); hệ thống <strong>Điều chỉnh điện áp (Voltage Support)</strong> ưu tiên mở rộng công suất biểu kiến của bộ biến đổi PCS.
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px;">
+            <div id="uc_card_1" class="use-case-box active" onclick="selectUseCase(1)">
+                <h3>1. San tải & Dịch chuyển phụ tải <span class="badge badge-info">2 - 4 Giờ</span></h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">(Peak Shaving / Energy Arbitrage)</p>
+                <div style="font-size:12px; line-height:1.4;">
+                    <strong>Trọng tâm:</strong> Dung lượng MWh lớn, RTE cao, tốc độ xả C-rate &le; 0.5C.<br>
+                    <strong>Cấu hình:</strong> LFP / VRFB, Single-stage AC, GFL Constant P/Q.
+                </div>
+            </div>
+            <div id="uc_card_2" class="use-case-box" onclick="selectUseCase(2)">
+                <h3>2. Điều chỉnh Điện áp Nhanh <span class="badge badge-warning">0.5 - 1 Giờ</span></h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">(Dynamic Voltage Support / STATCOM)</p>
+                <div style="font-size:12px; line-height:1.4;">
+                    <strong>Trọng tâm:</strong> Bơm/hút vô công <i>Q</i> biên độ rộng, đáp ứng mili-giây.<br>
+                    <strong>Cấu hình:</strong> PCS Oversize &ge; 1.25x, Q-Priority, PV mode / Droop Q-V.
+                </div>
+            </div>
+            <div id="uc_card_3" class="use-case-box" onclick="selectUseCase(3)">
+                <h3>3. Điều tần & Quán tính ảo <span class="badge badge-danger">0.25 - 1 Giờ</span></h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">(Primary Frequency Control / VSG)</p>
+                <div style="font-size:12px; line-height:1.4;">
+                    <strong>Trọng tâm:</strong> Tốc độ tăng tải (Ramp-rate) &lt; 200ms, đối xứng nạp/xả.<br>
+                    <strong>Cấu hình:</strong> C-rate 1C-2C, SoC 50%, GFM / VSG Droop P-f.
+                </div>
+            </div>
+            <div id="uc_card_4" class="use-case-box" onclick="selectUseCase(4)">
+                <h3>4. Tích hợp Đa mục tiêu <span class="badge badge-success">2 - 4 Giờ</span></h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">(Stacked Services / Microgrid / Black-start)</p>
+                <div style="font-size:12px; line-height:1.4;">
+                    <strong>Trọng tâm:</strong> Độ sẵn sàng cao, khả năng tạo lập lưới độc lập.<br>
+                    <strong>Cấu hình:</strong> Grid-Forming, AC-Parallel N+1, Double-stage.
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="uc_detail_panel"></div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">BẢNG TỔNG HỢP THÔNG SỐ KHUYẾN NGHỊ THEO NHIỆM VỤ VẬN HÀNH</div>
+                <span class="badge badge-info">Tài liệu Tra cứu Thiết kế Cơ sở</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thông số Thiết kế & Hợp đồng</th>
+                            <th>1. San tải & Kinh doanh chênh lệch giá</th>
+                            <th>2. Hỗ trợ & Điều chỉnh Điện áp Nhanh</th>
+                            <th>3. Điều tần Sơ cấp & Quán tính ảo</th>
+                            <th>4. Đa mục tiêu & Khởi động đen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Thời gian xả định mức (Tỷ lệ E/P)</strong></td>
+                            <td><strong>2.0 - 4.0 giờ</strong> (phổ biến 2h hoặc 4h)</td>
+                            <td><strong>0.5 - 1.0 giờ</strong> (ưu tiên công suất MVA)</td>
+                            <td><strong>0.25 - 1.0 giờ</strong> (15 đến 60 phút)</td>
+                            <td><strong>2.0 - 4.0 giờ</strong> (đảm bảo dự trữ năng lượng)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hệ số tốc độ nạp/xả (C-rate)</strong></td>
+                            <td>0.25C - 0.5C (Giảm phát nhiệt, tăng tuổi thọ)</td>
+                            <td>1.0C - 2.0C (Đáp ứng xung công suất ngắn hạn)</td>
+                            <td><strong>1.0C - 2.0C</strong> (Đáp ứng thay đổi tần số tức thời)</td>
+                            <td>0.5C - 1.0C (Vận hành linh hoạt đa chế độ)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chủng loại Pin khuyến nghị</strong></td>
+                            <td><strong>Pin LFP</strong> (hoặc VRFB nếu thời lượng &gt; 6h)</td>
+                            <td><strong>Pin LFP</strong> (hoặc LTO cho chu kỳ ngắn liên tục)</td>
+                            <td><strong>Pin LFP dòng xả cao</strong> (High-rate LFP)</td>
+                            <td><strong>Pin LFP chuẩn 1500V</strong> (Làm mát chất lỏng)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hệ số Quá dung lượng PCS (<i>S</i><sub>PCS</sub> / <i>P</i><sub>req</sub>)</strong></td>
+                            <td>1.05 - 1.10 (Chủ yếu phát công suất tác dụng <i>P</i>)</td>
+                            <td><strong>&ge; 1.25 - 1.35</strong> (Mở rộng biên độ phát vô công <i>Q</i>)</td>
+                            <td>1.10 - 1.15 (Đảm bảo khả năng chịu quá tải ngắn hạn)</td>
+                            <td><strong>&ge; 1.20</strong> (Kết hợp cấu trúc dự phòng <i>N</i>+1)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cấu trúc Biến đổi (Conversion)</strong></td>
+                            <td>Single-stage DC/AC (Tối ưu hóa RTE và CAPEX)</td>
+                            <td>Single-stage hoặc Double-stage</td>
+                            <td>Single-stage (Giảm thời gian trễ điều khiển)</td>
+                            <td><strong>Double-stage DC/DC</strong> (Duy trì áp DC khi SoC thấp)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chế độ Điều khiển PCS chủ đạo</strong></td>
+                            <td>Grid-Following (Constant P/Q theo lịch EMS)</td>
+                            <td>PV Mode, Droop Q-V, Chế độ STATCOM</td>
+                            <td><strong>GFM (VSG Quán tính ảo)</strong> hoặc GFL Droop P-f</td>
+                            <td><strong>Grid-Forming (GFM)</strong> tích hợp Black-start</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chiến lược Quản trị Trạng thái nạp (SoC)</strong></td>
+                            <td>Nạp đầy (90-92%) giờ thấp điểm, xả (10%) giờ cao điểm</td>
+                            <td>Duy trì SoC 30-70%; khi pin nghỉ chạy STATCOM</td>
+                            <td><strong>Duy trì SoC quanh mức 50%</strong> + Tự phục hồi SoC</td>
+                            <td>Phân bổ động dung lượng dự phòng theo giờ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vị trí Đấu nối Lưới điện Điển hình</strong></td>
+                            <td>Thanh cái trung áp 22/35kV hoặc TBA 110kV</td>
+                            <td>Nút lưới điện yếu, cuối đường dây phân phối dài</td>
+                            <td>Trạm biến áp 110kV / 220kV truyền tải khu vực</td>
+                            <td>Trạm biến áp khu công nghiệp, lưới điện đảo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yêu cầu Kỹ thuật trọng tâm trong HSMT</strong></td>
+                            <td>Cam kết sản lượng xả AC và tốc độ thoái hóa năm</td>
+                            <td>Đường cong P-Q 4 góc phần tư và Logic Q-Priority</td>
+                            <td>Độ dốc Droop 1-2%, vùng chết &plusmn;0.03Hz, Ramp-rate</td>
+                            <td>Khả năng chuyển mạch tạo lưới và hòa đồng bộ lại</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: ĐỊNH CỠ KỸ THUẬT (PIN & CẤU HÌNH PCS)
+         ========================================== -->
+    <div id="tab3" class="tab-content">
+        <div class="card" style="padding: 12px 20px; background: #FFF;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <strong style="color:var(--secondary); font-size:14px;">Tham số Mẫu theo Quy mô Dự án (Presets):</strong>
+                    <span style="font-size:12.5px; color:var(--text-muted); margin-left:6px;">Chọn kịch bản để nạp bộ thông số chuẩn vào mô hình tính toán</span>
+                </div>
+                <div class="btn-bar">
+                    <button class="btn btn-outline" onclick="loadPreset('dist_5mw')">1. Lưới Phân phối 22kV (5MW / 10MWh)</button>
+                    <button class="btn btn-outline" onclick="loadPreset('trans_50mw')">2. Trạm 110kV (50MW / 100MWh)</button>
+                    <button class="btn btn-outline" onclick="loadPreset('vrfb_long')">3. Lưu trữ dài hạn VRFB (20MW / 120MWh)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-sidebar">
+            <!-- CỘT TRÁI: INPUT KỸ THUẬT -->
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">1. YÊU CẦU VẬN HÀNH TẠI ĐIỂM ĐẤU NỐI (POI)</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Công suất tác dụng yêu cầu (<i>P</i><sub>req</sub>)<small>Công suất phát/nạp định mức tại thanh cái AC</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_P_req" value="20.0" step="0.5" min="0.5" oninput="recalcAll()">
+                            <span class="unit-badge">MW</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Thời gian xả định mức (<i>t</i><sub>dis</sub>)<small>Thời lượng duy trì công suất định mức</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_t_dis" value="2.0" step="0.5" min="0.25" oninput="recalcAll()">
+                            <span class="unit-badge">Giờ (h)</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Công suất phản kháng yêu cầu (<i>Q</i><sub>req</sub>)<small>Nhu cầu phát/hút vô công đồng thời với <i>P</i><sub>req</sub></small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_Q_req" value="8.0" step="0.5" min="0" oninput="recalcAll()">
+                            <span class="unit-badge">MVAr</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Cấp điện áp đấu nối lưới<small>Xác định thông số máy biến áp và bảo vệ</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_v_level" onchange="recalcAll()">
+                                <option value="22">Trung áp 22 kV / 23 kV</option>
+                                <option value="35">Trung áp 35 kV</option>
+                                <option value="110" selected>Cao áp 110 kV</option>
+                                <option value="220">Cao áp 220 kV</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">2. THÔNG SỐ CÔNG NGHỆ PIN & DẢI VẬN HÀNH</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Công nghệ Pin lưu trữ<small>Cập nhật thông số kỹ thuật đặc trưng</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_bat_tech" onchange="onBatTechChange()">
+                                <option value="LFP" selected>LFP (Lithium Sắt Photphat)</option>
+                                <option value="NMC">NMC (Lithium Niken Mangan Coban)</option>
+                                <option value="VRFB">VRFB (Pin dòng chảy Vanadium)</option>
+                                <option value="NAION">Na-ion (Pin Ion Natri)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Giới hạn trạng thái nạp trên (SoC<sub>max</sub>)<small>Ngưỡng cắt sạc của BMS bảo vệ quá áp cell</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_soc_max" value="92" step="1" min="70" max="100" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Giới hạn trạng thái nạp dưới (SoC<sub>min</sub>)<small>Ngưỡng cắt xả dưới bảo vệ tuổi thọ pin</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_soc_min" value="8" step="1" min="0" max="40" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Hiệu suất khứ hồi hệ thống (&eta;<sub>RTE</sub>)<small>Đo tại AC POI (bao gồm tổn hao PCS, MBA, tự dùng)</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_rte" value="88" step="0.5" min="60" max="98" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Tốc độ suy giảm dung lượng năm (<i>d</i><sub>deg</sub>)<small>Mức suy giảm dung lượng trung bình năm</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_deg_rate" value="2.0" step="0.1" min="0" max="8" oninput="recalcAll()">
+                            <span class="unit-badge">%/năm</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Trạng thái sức khỏe cuối kỳ (SoH<sub>EOL</sub>)<small>Ngưỡng dung lượng tối thiểu cam kết bảo hành</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_soh_eol" value="80" step="1" min="60" max="95" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Phương án bù suy giảm dung lượng<small>Lựa chọn phương thức đầu tư dung lượng pin</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_aug_mode" onchange="recalcAll()">
+                                <option value="AUG" selected>Đầu tư BOL + Bổ sung Pin giữa kỳ (Augmentation)</option>
+                                <option value="OVERBUILD">Lắp đặt dư ngay từ đầu (Overbuild cho EOL)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">3. CẤU HÌNH HỆ THỐNG BIẾN ĐỔI CÔNG SUẤT (PCS)</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Cấu trúc biến đổi (Topology)<small>Một cấp (DC/AC) hoặc Hai cấp (DC/DC + DC/AC)</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_pcs_topo" onchange="onTopologyChange()">
+                                <option value="SINGLE" selected>Single-stage (1 cấp DC/AC - Hiệu suất cao)</option>
+                                <option value="DOUBLE">Double-stage (2 cấp có DC/DC - Khai thác SoC rộng)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Hệ số quá dung lượng PCS (<i>k</i><sub>oversize</sub>)<small>Tỷ lệ định mức tối thiểu <i>S</i><sub>PCS</sub> / <i>P</i><sub>req</sub></small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_k_over" value="1.15" step="0.05" min="1.0" max="1.5" oninput="recalcAll()">
+                            <span class="unit-badge">Lần</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Công suất định mức 1 Module PCS<small>Cấu hình phân tán ghép song song phía xoay chiều</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_pcs_unit" onchange="recalcAll()">
+                                <option value="1.25">1.25 MVA / Module</option>
+                                <option value="2.5" selected>2.50 MVA / Module</option>
+                                <option value="3.45">3.45 MVA / Module</option>
+                                <option value="5.0">5.00 MVA / Module</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Cấu hình dự phòng PCS<small>Đảm bảo độ sẵn sàng khi sự cố phần cứng</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_pcs_redundancy" onchange="recalcAll()">
+                                <option value="1" selected>Dự phòng N+1 (+1 Module PCS trực dự phòng)</option>
+                                <option value="0">Tiêu chuẩn N (Không lắp đặt dư module)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Phương thức điều khiển PCS<small>Xác định thuật toán tương tác với lưới điện</small></div>
+                        <div class="input-wrapper">
+                            <select id="in_ctrl_mode" onchange="recalcAll()">
+                                <option value="GFL">Grid-Following (Bám lưới + Droop + LVRT)</option>
+                                <option value="GFM" selected>Grid-Forming (Tạo lưới + VSG Quán tính ảo)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: KẾT QUẢ ĐỊNH CỠ KỸ THUẬT -->
+            <div>
+                <div class="grid-3">
+                    <div class="kpi-card primary-kpi">
+                        <div class="kpi-label">Năng lượng Hữu dụng tại POI</div>
+                        <div class="kpi-value" id="out_E_useful">40.00 MWh</div>
+                        <div class="kpi-sub" id="out_E_useful_sub">Đo tại thanh cái AC trung/cao áp</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Dung lượng Pin DC cần lắp</div>
+                        <div class="kpi-value" id="out_E_installed">54.11 MWh</div>
+                        <div class="kpi-sub" id="out_E_installed_sub">Hệ số quy đổi DC/AC: 1.35x</div>
+                    </div>
+                    <div class="kpi-card success-kpi">
+                        <div class="kpi-label">Tổng Công suất Lắp đặt PCS</div>
+                        <div class="kpi-value" id="out_S_installed">25.00 MVA</div>
+                        <div class="kpi-sub" id="out_S_installed_sub">10 Module x 2.50 MVA (Có N+1)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">BẢNG TỔNG HỢP THÔNG SỐ ĐỊNH CỠ KỸ THUẬT ĐƯA VÀO HSMT (SPECIFICATION)</div>
+                        <span class="badge badge-success">Tự động tính toán</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TT</th>
+                                    <th>Danh mục Thông số Kỹ thuật</th>
+                                    <th>Biểu thức Tính toán</th>
+                                    <th class="num-col">Giá trị</th>
+                                    <th>Đơn vị</th>
+                                    <th>Diễn giải Kỹ thuật & Yêu cầu Quy định trong HSMT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>Năng lượng xả hữu dụng yêu cầu tại POI</strong></td>
+                                    <td><i>E</i><sub>useful</sub> = <i>P</i><sub>req</sub> &times; <i>t</i><sub>dis</sub></td>
+                                    <td class="num-col" id="tb_E_useful">40.00</td>
+                                    <td>MWh</td>
+                                    <td>Chỉ tiêu nghiệm thu bắt buộc đo tại công tơ xoay chiều điểm đấu nối</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>Biên độ trạng thái nạp khai thác</strong></td>
+                                    <td>&Delta;SoC = SoC<sub>max</sub> &minus; SoC<sub>min</sub></td>
+                                    <td class="num-col" id="tb_delta_soc">84.0%</td>
+                                    <td>%</td>
+                                    <td>Dải làm việc cho phép của BMS nhằm ngăn ngừa quá nạp hoặc quá xả</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>Dung lượng Pin danh định đầu kỳ (BOL)</strong></td>
+                                    <td><i>E</i><sub>BOL</sub> = <i>E</i><sub>useful</sub> / (&Delta;SoC &times; &eta;<sub>RTE</sub>)</td>
+                                    <td class="num-col" id="tb_E_bol">54.11</td>
+                                    <td>MWh</td>
+                                    <td>Dung lượng một chiều tối thiểu cần lắp đặt tại Năm thứ 1 (SoH = 100%)</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>Dung lượng Pin quy đổi cuối kỳ (EOL)</strong></td>
+                                    <td><i>E</i><sub>EOL</sub> = <i>E</i><sub>BOL</sub> / SoH<sub>EOL</sub></td>
+                                    <td class="num-col" id="tb_E_eol">67.64</td>
+                                    <td>MWh</td>
+                                    <td>Dung lượng DC cần lắp đặt nếu yêu cầu không bổ sung pin suốt vòng đời</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>Số lượng Container Pin 20ft tiêu chuẩn</strong></td>
+                                    <td><i>N</i><sub>cont</sub> = &lceil;<i>E</i><sub>install</sub> / 3.72&rceil;</td>
+                                    <td class="num-col" id="tb_N_cont">15</td>
+                                    <td>Container</td>
+                                    <td>Tính theo cấu hình Container 1500VDC làm mát chất lỏng (~3.72 MWh/cont)</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>Tốc độ nạp/xả thực tế (C-rate)</strong></td>
+                                    <td><i>C</i><sub>rate</sub> = <i>P</i><sub>req</sub> / <i>E</i><sub>install</sub></td>
+                                    <td class="num-col" id="tb_Crate">0.37 C</td>
+                                    <td>h<sup>-1</sup></td>
+                                    <td id="tb_Crate_note">Nằm trong vùng vận hành tiêu chuẩn (&le; 0.5C), đảm bảo tuổi thọ chu kỳ</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>Công suất biểu kiến PCS theo tam giác P-Q</strong></td>
+                                    <td><i>S</i><sub>calc</sub> = &radic;(<i>P</i><sub>req</sub><sup>2</sup> + <i>Q</i><sub>req</sub><sup>2</sup>)</td>
+                                    <td class="num-col" id="tb_S_calc">21.54</td>
+                                    <td>MVA</td>
+                                    <td>Đáp ứng phát đồng thời <i>P</i><sub>req</sub> và <i>Q</i><sub>req</sub> không gây bão hòa dòng</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>Công suất biểu kiến PCS tối thiểu theo Spec</strong></td>
+                                    <td><i>S</i><sub>spec</sub> = max(<i>S</i><sub>calc</sub>, <i>k</i> &times; <i>P</i><sub>req</sub>)</td>
+                                    <td class="num-col" id="tb_S_spec">23.00</td>
+                                    <td>MVA</td>
+                                    <td>Dự phòng biên độ dòng điện cho van bán dẫn IGBT khi thực hiện FRT</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><strong>Tổng số lượng Module PCS lắp đặt</strong></td>
+                                    <td><i>N</i><sub>PCS</sub> = &lceil;<i>S</i><sub>spec</sub> / <i>S</i><sub>unit</sub>&rceil; + <i>N</i><sub>red</sub></td>
+                                    <td class="num-col" id="tb_N_pcs">10</td>
+                                    <td>Module</td>
+                                    <td id="tb_N_pcs_note">Tổng công suất PCS lắp đặt: 25.00 MVA (Kiến trúc phân tán AC-Parallel)</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><strong>Khả năng phát vô công khả dụng tại đỉnh tải</strong></td>
+                                    <td><i>Q</i><sub>max</sub> = &radic;(<i>S</i><sub>spec</sub><sup>2</sup> &minus; <i>P</i><sub>req</sub><sup>2</sup>)</td>
+                                    <td class="num-col" id="tb_Q_avail">11.36</td>
+                                    <td>MVAr</td>
+                                    <td>Dung lượng phản kháng sẵn sàng hỗ trợ điện áp khi phát 100% <i>P</i><sub>req</sub></td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><strong>Dòng ngắn mạch đóng góp cực đại của PCS</strong></td>
+                                    <td><i>I</i><sub>sc_max</sub> &approx; 1.25 &times; <i>I</i><sub>nom</sub></td>
+                                    <td class="num-col" id="tb_I_sc">164</td>
+                                    <td>A (RMS)</td>
+                                    <td id="tb_I_sc_note">Quy đổi phía 110kV. Cần trang bị bảo vệ 21/87/67 do dòng ngắn mạch thấp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">KHUYẾN NGHỊ KỸ THUẬT TỰ ĐỘNG CHO HỒ SƠ MỜI THẦU</div>
+                    </div>
+                    <div id="tech_advisory_box" class="callout" style="margin-bottom:0; line-height:1.6;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 4: PHÂN TÍCH TÀI CHÍNH & HỆ SỐ TRẢ NỢ DSCR
+         ========================================== -->
+    <div id="tab4" class="tab-content">
+        <div class="grid-sidebar">
+            <!-- CỘT TRÁI: THAM SỐ KINH TẾ & TÀI CHÍNH -->
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">1. SUẤT ĐẦU TƯ THIẾT BỊ & HẠ TẦNG (CAPEX)</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Đơn giá Hệ thống Pin DC<small>Bao gồm Cell, Module, Rack, BMS, Container làm mát lỏng</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_cost_bat" value="3500" step="100" min="1000" oninput="recalcAll()">
+                            <span class="unit-badge">Tr.đ/MWh</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Đơn giá Hệ thống PCS + MBA<small>Bao gồm PCS, MBA nâng áp, Tủ đóng cắt trung thế</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_cost_pcs" value="1900" step="100" min="500" oninput="recalcAll()">
+                            <span class="unit-badge">Tr.đ/MVA</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Tỷ lệ Chi phí BoP, PCCC, EMS, Xây lắp<small>Tính theo % tổng chi phí thiết bị chính (Pin + PCS)</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_bop_pct" value="22" step="1" min="5" max="50" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Chi phí Vận hành & Bảo trì (O&M)<small>Tỷ lệ % theo Tổng mức đầu tư ban đầu hàng năm</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_om_pct" value="1.8" step="0.1" min="0.5" max="10" oninput="recalcAll()">
+                            <span class="unit-badge">%/năm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">2. CƠ CẤU NGUỒN VỐN & TÀI CHÍNH DỰ ÁN</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Thời hạn phân tích dự án (<i>N</i>)<small>Chu kỳ đánh giá hiệu quả kinh tế (10 - 20 năm)</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_life" value="15" step="1" min="5" max="25" oninput="recalcAll()">
+                            <span class="unit-badge">Năm</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Tỷ lệ Vốn vay tín dụng (Debt Ratio)<small>Phần còn lại là Vốn chủ sở hữu (Equity)</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_debt_pct" value="70" step="5" min="0" max="90" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Lãi suất Vốn vay trung bình<small>Lãi suất vay dài hạn tính theo năm</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_int_rate" value="8.0" step="0.25" min="0" max="20" oninput="recalcAll()">
+                            <span class="unit-badge">%/năm</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Thời hạn hoàn trả nợ gốc (Loan Tenor)<small>Phương thức trả gốc đều hàng năm</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_tenor" value="10" step="1" min="1" max="20" oninput="recalcAll()">
+                            <span class="unit-badge">Năm</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Chi phí sử dụng vốn bình quân (WACC)<small>Lãi suất chiết khấu dòng tiền tính NPV và LCOS</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_wacc" value="9.0" step="0.25" min="1" max="20" oninput="recalcAll()">
+                            <span class="unit-badge">%/năm</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Thuế suất Thu nhập Doanh nghiệp (CIT)<small>Áp dụng trên phần lợi nhuận trước thuế dương</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_tax" value="20" step="1" min="0" max="30" oninput="recalcAll()">
+                            <span class="unit-badge">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">3. THAM SỐ DOANH THU VẬN HÀNH</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Số chu kỳ nạp/xả mỗi ngày<small>Tần suất khai thác dịch chuyển năng lượng</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_cycles" value="1.0" step="0.1" min="0.2" max="3.0" oninput="recalcAll()">
+                            <span class="unit-badge">Chu kỳ</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Số ngày vận hành trong năm<small>Đã trừ thời gian dừng bảo dưỡng định kỳ</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_days" value="350" step="5" min="200" max="365" oninput="recalcAll()">
+                            <span class="unit-badge">Ngày</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Chênh lệch giá điện Cao điểm - Thấp điểm<small>Doanh thu ròng trên mỗi kWh xả tại POI</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_spread" value="2400" step="50" min="500" oninput="recalcAll()">
+                            <span class="unit-badge">VNĐ/kWh</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Doanh thu Dịch vụ Phụ trợ (FCR/AGC/Điều áp)<small>Doanh thu công suất khả dụng hàng năm</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_ancillary" value="550" step="50" min="0" oninput="recalcAll()">
+                            <span class="unit-badge">Tr.đ/MW/năm</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Tỷ lệ điều chỉnh giá điện hàng năm<small>Mức trượt giá biểu giá điện trung bình</small></div>
+                        <div class="input-wrapper">
+                            <input type="number" id="in_esc" value="2.0" step="0.5" min="0" max="10" oninput="recalcAll()">
+                            <span class="unit-badge">%/năm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: KẾT QUẢ KINH TẾ & DÒNG TIỀN -->
+            <div>
+                <div class="grid-4">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tổng mức Đầu tư (CAPEX)</div>
+                        <div class="kpi-value" id="kpi_capex">289.2 Tỷ</div>
+                        <div class="kpi-sub" id="kpi_capex_sub">Vốn chủ: 86.8 Tỷ | Vay: 202.4 Tỷ</div>
+                    </div>
+                    <div class="kpi-card primary-kpi">
+                        <div class="kpi-label">Project IRR / Equity IRR</div>
+                        <div class="kpi-value" id="kpi_irr">11.8% / 16.4%</div>
+                        <div class="kpi-sub" id="kpi_irr_sub">So với WACC = 9.0%</div>
+                    </div>
+                    <div class="kpi-card success-kpi">
+                        <div class="kpi-label">Hiện giá Thuần (Project NPV)</div>
+                        <div class="kpi-value" id="kpi_npv">+48.5 Tỷ</div>
+                        <div class="kpi-sub" id="kpi_payback">Hoàn vốn giản đơn: 7.4 năm</div>
+                    </div>
+                    <div class="kpi-card accent-kpi">
+                        <div class="kpi-label">Chi phí Quy dẫn (LCOS)</div>
+                        <div class="kpi-value" id="kpi_lcos">2,140 đ/kWh</div>
+                        <div class="kpi-sub" id="kpi_dscr_box">DSCR min: 1.35x (Đạt chuẩn vay)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">CƠ CẤU TỔNG MỨC ĐẦU TƯ BAN ĐẦU (CAPEX BREAKDOWN)</div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Hạng mục Đầu tư</th>
+                                    <th>Quy mô / Khối lượng</th>
+                                    <th class="num-col">Thành tiền (Triệu VNĐ)</th>
+                                    <th class="num-col">Tỷ trọng (%)</th>
+                                    <th>Ghi chú Quản lý Chi phí</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. Hệ thống Pin lưu trữ (DC Battery System)</strong></td>
+                                    <td id="cap_bat_qty">54.11 MWh (15 Container)</td>
+                                    <td class="num-col" id="cap_bat_val">189,394</td>
+                                    <td class="num-col" id="cap_bat_pct">65.5%</td>
+                                    <td>Phụ thuộc trực tiếp vào dải vận hành SoC và hiệu suất RTE</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2. Hệ thống Biến tần PCS + MBA + Đóng cắt AC</strong></td>
+                                    <td id="cap_pcs_qty">25.00 MVA (10 Module)</td>
+                                    <td class="num-col" id="cap_pcs_val">47,500</td>
+                                    <td class="num-col" id="cap_pcs_pct">16.4%</td>
+                                    <td>Bao gồm quá dung lượng PCS và module dự phòng N+1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. Hệ thống Phụ trợ BoP, PCCC, EMS/SCADA, Xây lắp</strong></td>
+                                    <td id="cap_bop_qty">22% Thiết bị chính</td>
+                                    <td class="num-col" id="cap_bop_val">52,117</td>
+                                    <td class="num-col" id="cap_bop_pct">18.0%</td>
+                                    <td>Hệ thống PCCC NFPA 855, cáp lực, nhà trạm, thí nghiệm</td>
+                                </tr>
+                                <tr style="background:#EDF2F7; font-weight:700;">
+                                    <td><strong>TỔNG MỨC ĐẦU TƯ BAN ĐẦU (INITIAL CAPEX)</strong></td>
+                                    <td id="cap_tot_qty">20 MW / 40 MWh POI</td>
+                                    <td class="num-col" id="cap_tot_val" style="color:var(--primary); font-size:14.5px;">289,011</td>
+                                    <td class="num-col">100.0%</td>
+                                    <td id="cap_aug_note">Dự phòng chi phí Augmentation Năm 8: 56,818 Tr.VNĐ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">BẢNG DÒNG TIỀN DỰ ÁN & HỆ SỐ KHẢ NĂNG TRẢ NỢ (DSCR - ĐƠN VỊ: TRIỆU VNĐ)</div>
+                        <span class="badge badge-info">CFADS, DSCR, FCFF & FCFE</span>
+                    </div>
+                    <div class="table-responsive" style="max-height: 440px; overflow-y: auto;">
+                        <table id="cf_table">
+                            <thead style="position: sticky; top: 0; z-index: 10;">
+                                <tr>
+                                    <th>Năm</th>
+                                    <th class="num-col">SoH (%)</th>
+                                    <th class="num-col">Điện xả (MWh)</th>
+                                    <th class="num-col">Tổng Doanh thu</th>
+                                    <th class="num-col">Chi phí O&M</th>
+                                    <th class="num-col">Khấu hao</th>
+                                    <th class="num-col">Lãi vay</th>
+                                    <th class="num-col">Thuế TNDN</th>
+                                    <th class="num-col">Trả gốc vay</th>
+                                    <th class="num-col">Bổ sung Pin</th>
+                                    <th class="num-col">CFADS</th>
+                                    <th class="num-col">DSCR (x)</th>
+                                    <th class="num-col">Dòng tiền DA (FCFF)</th>
+                                    <th class="num-col">Dòng tiền Vốn chủ (FCFE)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cf_tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 5: DANH MỤC KIỂM TRA 12 HẠNG MỤC KỸ THUẬT CỐT LÕI
+         ========================================== -->
+    <div id="tab5" class="tab-content">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">TIẾN ĐỘ RÀ SOÁT CÁC YÊU CẦU KỸ THUẬT CỐT LÕI TRONG HSMT (SPECIFICATION)</div>
+                <div class="btn-bar">
+                    <button class="btn btn-outline" onclick="toggleChecks('chk1', true)">Đánh dấu Tất cả</button>
+                    <button class="btn btn-outline" onclick="toggleChecks('chk1', false)">Bỏ chọn Tất cả</button>
+                </div>
+            </div>
+            <p style="font-size:13px; color:var(--text-muted);">Danh mục 12 yêu cầu kỹ thuật bắt buộc cần quy định rõ trong Hồ sơ mời thầu nhằm ngăn ngừa rủi ro phát sinh chi phí (Variation Orders) hoặc gián đoạn vận hành.</p>
+            <div class="progress-container">
+                <div id="chk1_progress" class="progress-bar" style="width: 12%;">Đã kiểm soát: 0 / 12 Hạng mục (0%)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:45px; text-align:center;">Đạt</th>
+                            <th style="width:45px;">TT</th>
+                            <th style="width:185px;">Nhóm & Hạng mục Kỹ thuật</th>
+                            <th style="width:270px;">Hệ quả Kỹ thuật - Kinh tế nếu thiếu quy định</th>
+                            <th style="width:310px;">Nội dung Quy định cụ thể trong HSMT (Spec)</th>
+                            <th>Tiêu chí Nghiệm thu & Chế tài Hợp đồng (LDs)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chk1_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 6: KHUYẾN CÁO CAO KHI SOẠN THẢO HỒ SƠ MỜI THẦU (HSMT)
+         ========================================== -->
+    <div id="tab6" class="tab-content">
+        <div class="callout callout-warn">
+            <strong>Nguyên tắc Soạn thảo Hồ sơ Mời thầu (HSMT):</strong> Hồ sơ mời thầu cần kết hợp chặt chẽ giữa <strong>Tiêu chí Tiên quyết (Pass/Fail Criteria)</strong>, <strong>Phương pháp Đánh giá theo Chi phí Vòng đời (Evaluated LCOS Price)</strong> và <strong>Cơ chế Bồi thường Thiệt hại Định trước (Performance & Availability LDs)</strong>. Điều này đảm bảo tính cạnh tranh theo quy định pháp luật về đấu thầu, đồng thời loại bỏ các phương án thiết bị chất lượng thấp.
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">TIẾN ĐỘ RÀ SOÁT 10 KHUYẾN CÁO QUẢN TRỊ KHI LẬP HSMT</div>
+                <div class="btn-bar">
+                    <button class="btn btn-outline" onclick="toggleChecks('chk2', true)">Đánh dấu Tất cả</button>
+                    <button class="btn btn-outline" onclick="toggleChecks('chk2', false)">Bỏ chọn Tất cả</button>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div id="chk2_progress" class="progress-bar" style="width: 12%;">Đã kiểm soát: 0 / 10 Khuyến cáo (0%)</div>
+            </div>
+            <div class="table-responsive" style="margin-top:12px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:45px; text-align:center;">Đạt</th>
+                            <th style="width:45px;">TT</th>
+                            <th style="width:200px;">Hạng mục Quản trị Đấu thầu</th>
+                            <th style="width:270px;">Rủi ro Pháp lý & Hợp đồng nếu quy định sơ hở</th>
+                            <th style="width:320px;">Cấu trúc Điều khoản Khuyến nghị đưa vào HSMT</th>
+                            <th>Cơ sở Kiểm chứng & Chế tài Thực thi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chk2_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 7: THẨM ĐỊNH & ĐÁNH GIÁ HỒ SƠ DỰ THẦU (HSDT)
+         ========================================== -->
+    <div id="tab7" class="tab-content">
+        <div class="callout callout-danger">
+            <strong>Hướng dẫn Công tác Đánh giá Hồ sơ Dự thầu (HSDT):</strong> Tổ chuyên gia đấu thầu cần đối chiếu chéo giữa thuyết minh kỹ thuật, bảng thông số đảm bảo (Guaranteed Technical Particulars - GTP), báo cáo thử nghiệm độc lập (Type Test) và mô hình mô phỏng toán học. Tuyệt đối không đánh giá dựa trên các thông số danh định cấp tế bào pin (Cell level) hoặc các cam kết đi kèm điều kiện vận hành phi thực tế.
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">DANH MỤC 10 ĐIỂM LƯU Ý KHI THẨM ĐỊNH & LÀM RÕ HỒ SƠ DỰ THẦU (HSDT)</div>
+                <div class="btn-bar">
+                    <button class="btn btn-outline" onclick="toggleChecks('chk3', true)">Đánh dấu Tất cả</button>
+                    <button class="btn btn-outline" onclick="toggleChecks('chk3', false)">Bỏ chọn Tất cả</button>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div id="chk3_progress" class="progress-bar" style="width: 12%;">Đã rà soát: 0 / 10 Điểm thẩm định (0%)</div>
+            </div>
+            <div class="table-responsive" style="margin-top:12px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:45px; text-align:center;">Đạt</th>
+                            <th style="width:45px;">TT</th>
+                            <th style="width:200px;">Nội dung Thẩm định trong HSDT</th>
+                            <th style="width:270px;">Sai lệch Thường gặp trong Đề xuất của Nhà thầu</th>
+                            <th style="width:320px;">Phương pháp Kiểm tra & Yêu cầu Làm rõ Hồ sơ</th>
+                            <th>Tiêu chí Đánh giá Đạt / Không đạt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chk3_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 8: QUY TRÌNH NGHIỆM THU (FAT/SAT) & MÔ HÌNH TOÁN HỌC
+         ========================================== -->
+    <div id="tab8" class="tab-content">
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">1. DANH MỤC HỒ SƠ BẮT BUỘC BÀN GIAO</div>
+                </div>
+                <div class="callout callout-warn">
+                    <strong>Yêu cầu Kỹ thuật:</strong> Khác với máy phát điện đồng bộ truyền thống có đặc tính vật lý xác định theo cấu trúc điện từ, đáp ứng quá độ của BESS hoàn toàn do <strong>thuật toán điều khiển trong PCS (Software-defined)</strong> quyết định. Việc thiếu mô hình chuẩn sẽ dẫn đến không thể hoàn tất thủ tục thỏa thuận đấu nối và chỉnh định rơle bảo vệ.
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tên Tài liệu / Mô hình</th>
+                                <th>Phần mềm Ứng dụng</th>
+                                <th>Mục đích Phục vụ Tính toán Hệ thống</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Sổ tay Grid Support & Protection Manual</strong></td>
+                                <td>Tài liệu kỹ thuật OEM</td>
+                                <td>Cung cấp đường cong LVRT/HVRT, hàm bơm dòng phản kháng <i>k</i>-factor, giới hạn dòng ngắn mạch <i>I</i><sub>max</sub>, logic ưu tiên P/Q.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Mô hình Trào lưu & Đường cong P-Q (Capability Curve)</strong></td>
+                                <td>PSS/E, ETAP, PowerFactory</td>
+                                <td>Mô phỏng chế độ xác lập (Nút PQ, Nút PV), đánh giá khả năng duy trì công suất phản kháng khi điện áp lưới dao động &plusmn;10%.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Mô hình Ngắn mạch Nguồn dòng điều khiển (VCCS)</strong></td>
+                                <td>ETAP, CAPE, DIgSILENT</td>
+                                <td>Khai báo <i>I</i><sub>max</sub> = 1.1 &divide; 1.5 pu, <i>k</i>-factor (<i>k</i> = 2), và chế độ <strong>bơm dòng thứ tự nghịch (Negative Sequence Injection)</strong> phục vụ chỉnh định rơle 21, 87, 67, 51V.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Mô hình Quá độ Điện từ (EMT Black-box .dll)</strong></td>
+                                <td>PSCAD/EMTDC</td>
+                                <td>Phân tích ổn định vòng khóa pha PLL tại lưới điện yếu (SCR thấp), kiểm tra dao động dưới đồng bộ và quá áp tạm thời (TOV).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">2. GIẢI PHÁP PHỐI HỢP BẢO VỆ & ĐIỀU ÁP LƯỚI ĐIỆN</div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hiện tượng Kỹ thuật trên Lưới</th>
+                                <th>Nguyên nhân Vật lý</th>
+                                <th>Giải pháp Kỹ thuật trong Gói thầu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Suy giảm độ nhạy bảo vệ quá dòng (Protection Blinding)</strong></td>
+                                <td>Van IGBT giới hạn dòng sự cố ở mức 1.1 &divide; 1.5 <i>I</i><sub>n</sub>. Rơle quá dòng (50/51) không phân biệt được dòng tải cực đại và dòng ngắn mạch.</td>
+                                <td>Trang bị <strong>Rơle khoảng cách (ANSI 21)</strong>, <strong>Rơle so lệch (ANSI 87)</strong> có kênh truyền quang, hoặc <strong>Quá dòng có kiểm soát điện áp (ANSI 51V)</strong>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Tác động nhầm xuất tuyến lân cận (Sympathetic Tripping)</strong></td>
+                                <td>Khi xuất tuyến lân cận bị sự cố, BESS bơm dòng ngắn mạch ngược lên thanh cái làm rơle vô hướng cắt nhầm xuất tuyến nối BESS.</td>
+                                <td>Sử dụng <strong>Rơle quá dòng có hướng (ANSI 67 / 67N)</strong> để phân biệt chiều dòng công suất sự cố.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Chuyển nấc phân áp mất kiểm soát (Runaway Tap Changer)</strong></td>
+                                <td>Khi BESS phát công suất ngược về TBA nguồn, mạch bù sụt áp đường dây (LDC) của bộ OLTC tính ra độ sụt áp âm và liên tục hạ nấc phân áp làm tụt áp lưới.</td>
+                                <td>Nâng cấp <strong>Bộ điều khiển OLTC 2 chiều (Bidirectional Controller)</strong> hoặc khóa chức năng LDC qua SCADA khi BESS xả công suất lớn.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Quá áp tụ một chiều khi sự cố (DC-link Overvoltage)</strong></td>
+                                <td>Trong sự kiện LVRT, PCS giảm đột ngột dòng hữu công <i>I</i><sub>d</sub> để ưu tiên dòng phản kháng <i>I</i><sub>q</sub>, trong khi pin vẫn đang xả gây tích tụ năng lượng trên tụ DC-link.</td>
+                                <td>Tích hợp <strong>Mạch băm xung điện trở xả (Chopper Resistor)</strong> phía DC và thiết lập kênh giao tiếp tốc độ cao với BMS.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">3. QUY TRÌNH THỬ NGHIỆM & NGHIỆM THU BẮT BUỘC (COMMISSIONING: FAT & SAT)</div>
+                <span class="badge badge-danger">Cơ sở ký Biên bản Nghiệm thu Đóng điện & Vận hành Thương mại (PAC/COD)</span>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Giai đoạn</th>
+                            <th>Hạng mục Thử nghiệm (Test Procedure)</th>
+                            <th>Phương pháp & Thiết bị Thực hiện</th>
+                            <th>Tiêu chuẩn Chấp thuận (Acceptance Criteria) & Hồ sơ Bàn giao</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-info">FAT (Nhà máy)</span></td>
+                            <td><strong>1. Kiểm chứng LVRT/HVRT & Bơm dòng phản kháng <i>I</i><sub>q</sub></strong></td>
+                            <td>Sử dụng Bộ giả lập lưới công suất lớn (Grid Simulator) tạo sụt áp xuống 0.2 pu trong 150 ms.</td>
+                            <td>PCS duy trì kết nối; tự động giảm P (Q-Priority) và bơm dòng phản kháng theo đúng phương trình &Delta;<i>I</i><sub>q</sub> = <i>k</i> &times; &Delta;<i>V</i> &times; <i>I</i><sub>n</sub> trong thời gian &lt; 20 ms.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-info">FAT & SAT</span></td>
+                            <td><strong>2. Thử nghiệm Đường cong P-Q (Capability Curve) & Nhiệt độ</strong></td>
+                            <td>Vận hành BESS xả 100% <i>P</i><sub>req</sub> đồng thời điều chỉnh <i>Q</i> từ &minus;<i>Q</i><sub>max</sub> đến +<i>Q</i><sub>max</sub> liên tục 2 giờ.</td>
+                            <td>Không xảy ra suy giảm công suất do nhiệt (Thermal Derating) tại PCS; độ chênh lệch nhiệt độ giữa các cell pin trong container &Delta;<i>T</i> &le; 3.0&deg;C.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-success">SAT (Hiện trường)</span></td>
+                            <td><strong>3. Thử nghiệm Đáp ứng Tần số Droop P-f & Tốc độ tăng tải</strong></td>
+                            <td>Dùng hợp bộ thử nghiệm rơle (Omicron CMC 356) bơm tín hiệu tần số giả lập vượt ngoài vùng chết (&plusmn;0.03 Hz).</td>
+                            <td>PCS tự động điều chỉnh công suất theo độ dốc <i>R</i><sub>p</sub> = 1% &divide; 2%; thời gian đáp ứng (Ramp-rate) từ 0 lên 90% <i>P</i><sub>max</sub> đạt <strong>&lt; 1.0 giây</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-success">SAT (Hiện trường)</span></td>
+                            <td><strong>4. Thử nghiệm An toàn khi Mất truyền thông (Fail-safe Test)</strong></td>
+                            <td>Khi đang phát 100% công suất, ngắt kết nối cáp quang/Ethernet giữa bộ điều khiển trung tâm EMS và PCS.</td>
+                            <td>PCS nhận diện lỗi truyền thông trong &lt; 500 ms và chuyển sang chế độ <strong>"Go to Zero"</strong> (giảm công suất về 0 MW theo độ dốc an toàn).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-success">SAT (Hiện trường)</span></td>
+                            <td><strong>5. Thử nghiệm Chế độ Suy giảm & Dự phòng nóng <i>N</i>+1</strong></td>
+                            <td>Khi trạm đang vận hành định mức, cắt máy cắt của 1 module PCS bất kỳ để giả lập sự cố phần cứng.</td>
+                            <td>Module dự phòng và các module còn lại tự động phân bổ lại công suất, giữ ổn định tổng công suất tại POI; EMS cập nhật giới hạn vận hành mới về Điều độ.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-success">SAT (Hiện trường)</span></td>
+                            <td><strong>6. Đo đếm Năng lượng Hữu dụng <i>E</i><sub>useful</sub> & Hiệu suất &eta;<sub>RTE</sub></strong></td>
+                            <td>Thực hiện 3 chu kỳ Nạp đầy (đến SoC<sub>max</sub>) và Xả cạn (về SoC<sub>min</sub>) ở công suất định mức. Đo tại công tơ AC POI và công tơ tự dùng.</td>
+                            <td>Sản lượng điện xả AC &ge; <i>E</i><sub>useful</sub> cam kết; Hiệu suất &eta;<sub>RTE</sub> (đã tính tự dùng) &ge; mức bảo hành. Trích xuất bản ghi sự cố định dạng <strong>COMTRADE</strong>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 9: BÁO CÁO TÓM TẮT KHẢ THI ĐẦU TƯ (1-PAGE EXECUTIVE TEASER)
+         ========================================== -->
+    <div id="tab9" class="tab-content">
+        <div class="card no-print" style="padding:12px 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <strong style="color:var(--secondary);">Thiết lập Thông tin Dự án trên Báo cáo Tóm tắt:</strong>
+                    <input type="text" id="in_proj_name" value="Dự án Hệ thống Lưu trữ Năng lượng BESS Trạm 110kV" style="width:360px; margin-left:8px; display:inline-block;" oninput="recalcAll()">
+                </div>
+                <div class="btn-bar">
+                    <button class="btn btn-primary" onclick="window.print()">In Báo cáo / Xuất PDF (Chuẩn A4)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card teaser-print-box" style="border: 2px solid var(--secondary);">
+            <div style="border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px; display:flex; justify-content:space-between; align-items:flex-end;">
+                <div>
+                    <div style="font-size:11.5px; font-weight:700; color:var(--primary); text-transform:uppercase;">BÁO CÁO TÓM TẮT NGHIÊN CỨU KHẢ THI ĐẦU TƯ (EXECUTIVE INVESTMENT TEASER)</div>
+                    <h2 id="rp_proj_name" style="font-size:18px; color:var(--secondary); margin-top:2px;">Dự án Hệ thống Lưu trữ Năng lượng BESS Trạm 110kV</h2>
+                </div>
+                <div style="text-align:right; font-size:12px; color:var(--text-muted);">
+                    <div><strong>Cấp điện áp đấu nối:</strong> <span id="rp_v_level">110 kV</span></div>
+                    <div><strong>Thời hạn phân tích:</strong> <span id="rp_life">15 Năm</span></div>
+                </div>
+            </div>
+
+            <div class="grid-4" style="margin-bottom:14px;">
+                <div class="kpi-card primary-kpi">
+                    <div class="kpi-label">Quy mô Công suất / Năng lượng POI</div>
+                    <div class="kpi-value" id="rp_scale" style="font-size:18px;">20.0 MW / 40.0 MWh</div>
+                    <div class="kpi-sub" id="rp_tech_sub">Công nghệ: LFP | C-rate: 0.37C</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Tổng mức Đầu tư (Initial CAPEX)</div>
+                    <div class="kpi-value" id="rp_capex" style="font-size:18px;">289.0 Tỷ VNĐ</div>
+                    <div class="kpi-sub" id="rp_capex_sub">Vốn chủ: 86.7 Tỷ | Vay: 202.3 Tỷ</div>
+                </div>
+                <div class="kpi-card success-kpi">
+                    <div class="kpi-label">Chỉ số Sinh lời (Project / Equity IRR)</div>
+                    <div class="kpi-value" id="rp_irr" style="font-size:18px;">11.8% / 16.4%</div>
+                    <div class="kpi-sub" id="rp_npv_sub">NPV: +48.5 Tỷ VNĐ (WACC 9.0%)</div>
+                </div>
+                <div class="kpi-card accent-kpi">
+                    <div class="kpi-label">LCOS & Khả năng Trả nợ (DSCR)</div>
+                    <div class="kpi-value" id="rp_lcos" style="font-size:18px;">2,140 VNĐ/kWh</div>
+                    <div class="kpi-sub" id="rp_dscr_sub">DSCR min: 1.35x | Hoàn vốn: 7.4 năm</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <h4 style="color:var(--secondary); font-size:13.5px; margin-bottom:6px; border-bottom:1px solid #CBD5E0; padding-bottom:4px;">1. CẤU HÌNH KỸ THUẬT CƠ SỞ ĐỀ XUẤT</h4>
+                    <table style="margin-bottom:12px;">
+                        <tbody>
+                            <tr>
+                                <td><strong>Dung lượng Pin DC lắp đặt ban đầu</strong></td>
+                                <td class="num-col" id="rp_e_install">54.11 MWh (15 Container 20ft)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dải vận hành SoC & Hiệu suất RTE</strong></td>
+                                <td class="num-col" id="rp_soc_rte">SoC: 8% - 92% | System RTE: 88.0%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cấu hình Hệ thống Biến đổi (PCS)</strong></td>
+                                <td class="num-col" id="rp_pcs_cfg">25.00 MVA (10 Module x 2.50 MVA, có N+1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phương thức Điều khiển & Topology</strong></td>
+                                <td class="num-col" id="rp_ctrl_topo">Grid-Forming (VSG) | Single-stage AC</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Khả năng phát vô công tại đỉnh tải</strong></td>
+                                <td class="num-col" id="rp_q_avail">&plusmn;11.36 MVAr (Đáp ứng đồng thời 100% P)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chiến lược bù suy giảm dung lượng</strong></td>
+                                <td class="num-col" id="rp_aug_str">Đầu tư BOL + Bổ sung Pin giữa kỳ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="color:var(--secondary); font-size:13.5px; margin-bottom:6px; border-bottom:1px solid #CBD5E0; padding-bottom:4px;">2. CƠ CẤU TỔNG MỨC ĐẦU TƯ & NGUỒN VỐN</h4>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><strong>Chi phí Hệ thống Pin lưu trữ (DC)</strong></td>
+                                <td class="num-col" id="rp_cost_bat">189,394 Triệu VNĐ (65.5%)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chi phí Hệ thống PCS + MBA + Đóng cắt</strong></td>
+                                <td class="num-col" id="rp_cost_pcs">47,500 Triệu VNĐ (16.4%)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chi phí BoP, PCCC, SCADA/EMS, Xây lắp</strong></td>
+                                <td class="num-col" id="rp_cost_bop">52,117 Triệu VNĐ (18.0%)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chi phí O&M năm đầu / Bổ sung Pin giữa kỳ</strong></td>
+                                <td class="num-col" id="rp_cost_om_aug">O&M: 5,202 Tr.đ/năm | Aug: 56,818 Tr.đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h4 style="color:var(--secondary); font-size:13.5px; margin-bottom:6px; border-bottom:1px solid #CBD5E0; padding-bottom:4px;">3. MA TRẬN KIỂM SOÁT RỦI RO TRỌNG YẾU TRONG HỢP ĐỒNG EPC</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nhóm Rủi ro</th>
+                                <th>Biện pháp Quản trị & Ràng buộc Hợp đồng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Thiếu hụt dung lượng AC thực tế</strong></td>
+                                <td>Nghiệm thu sản lượng xả tại công tơ AC POI; áp dụng chế tài Capacity LDs hoặc buộc nhà thầu bổ sung module pin miễn phí.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Suy giảm hiệu suất do tự dùng HVAC</strong></td>
+                                <td>Định nghĩa System RTE bao gồm toàn bộ điện năng tự dùng làm mát và MBA; áp dụng phạt Performance LDs cho mỗi 0.5% RTE thiếu hụt.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Bão hòa dòng PCS khi hỗ trợ điện áp</strong></td>
+                                <td>Thiết kế hệ số quá dung lượng PCS &ge; 1.15x và dự phòng nóng N+1; cam kết độ sẵn sàng Availability &ge; 98.5%/năm.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Rủi ro thoát nhiệt & Nghiệm thu PCCC</strong></td>
+                                <td>Sử dụng làm mát chất lỏng (&Delta;<i>T</i> &le; 3&deg;C), trang bị PCCC 3 cấp theo NFPA 855 / UL 9540A; nhà thầu EPC chịu trách nhiệm trọn gói thẩm duyệt PCCC.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Rủi ro đấu nối & Phối hợp bảo vệ</strong></td>
+                                <td>Bắt buộc bàn giao mô hình PSS/E, ETAP, PSCAD ngay khi dự thầu; trang bị bảo vệ 21/87/67 và nâng cấp điều khiển OLTC 2 chiều.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="callout" style="margin-top:10px; margin-bottom:0; font-size:12.5px;" id="rp_conclusion_box">
+                        <!-- Kết luận thẩm định tự động -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 10: TÀI LIỆU THAM KHẢO & CĂN CỨ KHOA HỌC - PHÁP LÝ
+         ========================================== -->
+    <div id="tab10" class="tab-content">
+        <div class="callout">
+            <strong>Tính xác thực của Mô hình và Dữ liệu:</strong> Toàn bộ phương trình định cỡ kỹ thuật, thuật toán điều khiển, tiêu chuẩn bảo vệ rơle, định mức chi phí và mô hình tài chính trong hệ thống này được xây dựng dựa trên các tiêu chuẩn kỹ thuật quốc tế hiện hành, quy chuẩn kỹ thuật điện lực Việt Nam và các báo cáo phân tích kinh tế năng lượng uy tín.
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">1. TIÊU CHUẨN QUỐC TẾ VỀ HỆ THỐNG BESS, ĐẤU NỐI & AN TOÀN PCCC</div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã Tiêu chuẩn</th>
+                                <th>Tên Tiêu chuẩn & Phạm vi Áp dụng trong Công cụ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>IEEE 1547-2018 & IEEE 2800-2022</strong></td>
+                                <td><em>Standard for Interconnection and Interoperability of Inverter-Based Resources (IBR)</em>: Căn cứ xác lập yêu cầu vượt qua sự cố LVRT/HVRT, bơm dòng phản kháng động (<i>k</i>-factor), ưu tiên công suất phản kháng (Q-Priority) và bơm dòng thứ tự nghịch.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IEC 62933-1 / -2 / -5</strong></td>
+                                <td><em>Electrical Energy Storage (EES) Systems</em>: Căn cứ định nghĩa các thông số định mức hệ thống lưu trữ năng lượng: Công suất định mức, Năng lượng hữu dụng tại POI, Hiệu suất khứ hồi toàn hệ thống (System RTE) bao gồm phụ tải tự dùng.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NFPA 855 (2023)</strong></td>
+                                <td><em>Standard for the Installation of Stationary Energy Storage Systems</em>: Căn cứ thiết lập yêu cầu PCCC 3 lớp: Cảm biến phát hiện khí thoát nhiệt sớm (CO, H2), van xả áp chống nổ (Deflagration venting), hệ thống chữa cháy khí sạch và phun sương nước.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UL 9540 & UL 9540A</strong></td>
+                                <td><em>Test Method for Evaluating Thermal Runaway Fire Propagation in BESS</em>: Căn cứ bắt buộc thử nghiệm đánh giá lan truyền nhiệt giữa các cell, module, rack và container pin trong Hồ sơ mời thầu.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IEC 62619 & UL 1973</strong></td>
+                                <td><em>Safety Requirements for Secondary Lithium Cells and Batteries for Industrial Applications</em>: Tiêu chuẩn an toàn cấp độ cell và module pin công nghiệp, giới hạn điện áp cắt (Cut-off voltage) và bảo vệ của BMS.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IEC 61850 & IEC 62443</strong></td>
+                                <td><em>Communication Networks and Systems for Power Utility Automation & Cybersecurity</em>: Căn cứ quy định giao thức truyền thông trạm, độ trễ điều khiển (&lt; 100 ms), bản ghi sự cố COMTRADE và an ninh mạng điều khiển công nghiệp.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">2. QUY CHUẨN VIỆT NAM, BÁO CÁO KINH TẾ & TÀI LIỆU CHUYÊN MÔN</div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nguồn Tài liệu / Quy định</th>
+                                <th>Nội dung Minh chứng & Ứng dụng trong Tính toán</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Thông tư 39/2015/TT-BCT, 30/2019/TT-BCT & 05/2025/TT-BCT</strong></td>
+                                <td><em>Quy định Hệ thống điện Truyền tải và Phân phối (Bộ Công Thương)</em>: Căn cứ quy định dải tần số, điện áp vận hành, yêu cầu duy trì phát công suất phản kháng, đặc tính điều tần sơ cấp Droop (1% - 5%) và yêu cầu FRT khi đấu nối lưới điện Việt Nam.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>QCVN 06:2022/BXD & Nghị định 136/2020/NĐ-CP</strong></td>
+                                <td><em>Quy chuẩn Kỹ thuật Quốc gia về An toàn cháy cho Nhà và Công trình</em>: Căn cứ pháp lý về trách nhiệm thẩm duyệt thiết kế và nghiệm thu PCCC bắt buộc trước khi đưa công trình năng lượng vào vận hành.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lazard’s Levelized Cost of Storage Analysis (LCOS v8.0/v9.0)</strong></td>
+                                <td><em>Phương pháp luận chuẩn quốc tế tính toán Chi phí quy dẫn năng lượng lưu trữ (LCOS)</em>: Căn cứ xây dựng công thức chiết khấu dòng tiền CAPEX, OPEX, chi phí bổ sung pin (Augmentation) và sản lượng điện xả hữu dụng theo WACC.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NREL (National Renewable Energy Laboratory) Cost Projections</strong></td>
+                                <td><em>Utility-Scale Battery Storage Cost & Performance Benchmark</em>: Căn cứ tham chiếu tỷ trọng cấu thành chi phí (Battery DC ~60-65%, PCS &amp; Điện ~15-18%, BoP &amp; Xây lắp ~18-22%), tốc độ suy giảm dung lượng (Degradation) và chi phí O&amp;M.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BloombergNEF (BNEF) Energy Storage Tier-1 Criteria</strong></td>
+                                <td><em>Tiêu chí đánh giá năng lực nhà cung cấp BESS (Bankability)</em>: Căn cứ xây dựng tiêu chí tiên quyết (Pass/Fail) lựa chọn nhà sản xuất Pin và PCS trong Hồ sơ mời thầu.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tài liệu Chuyên đề Hệ thống BESS trong Lưới điện (TS. Nguyễn Xuân Tùng)</strong></td>
+                                <td><em>Cơ sở lý thuyết kỹ thuật hệ thống điện</em>: Phân tích cấu trúc 4 trục thiết kế, nguyên lý điều khiển vector dq-frame, phương trình dao động máy phát đồng bộ ảo (VSG Swing Equation), mô hình ngắn mạch VCCS và giải pháp chống mù bảo vệ / Runaway OLTC.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">3. BẢNG TỔNG HỢP CÁC CÔNG THỨC TOÁN HỌC - KINH TẾ SỬ DỤNG TRONG HỆ THỐNG</div>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TT</th>
+                            <th>Đại lượng Tính toán</th>
+                            <th>Công thức Toán học Chuẩn hóa</th>
+                            <th>Giải thích Biến số & Ý nghĩa Quản trị Dự án</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Dung lượng Pin danh định đầu kỳ (BOL Nameplate)</strong></td>
+                            <td><i>E</i><sub>BOL</sub> = <i>E</i><sub>useful</sub> / [ (SoC<sub>max</sub> &minus; SoC<sub>min</sub>) &times; &eta;<sub>RTE</sub> ]</td>
+                            <td>Bảo đảm sau khi trừ giới hạn bảo vệ BMS (&Delta;SoC) và tổn thất chuyển đổi khứ hồi (&eta;<sub>RTE</sub>), hệ thống giao đủ năng lượng <i>E</i><sub>useful</sub> tại thanh cái AC.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Dung lượng Pin quy đổi cuối kỳ (EOL Overbuild)</strong></td>
+                            <td><i>E</i><sub>EOL</sub> = <i>E</i><sub>BOL</sub> / SoH<sub>EOL</sub></td>
+                            <td>Xác định quy mô pin cần đầu tư nếu Chủ đầu tư yêu cầu đến năm cuối hợp đồng bảo hành (khi pin suy giảm về SoH<sub>EOL</sub> = 80%) vẫn phát đủ <i>E</i><sub>useful</sub>.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Công suất biểu kiến định mức của PCS</strong></td>
+                            <td><i>S</i><sub>spec</sub> = max( <i>k</i><sub>oversize</sub> &times; <i>P</i><sub>req</sub> , &radic;(<i>P</i><sub>req</sub><sup>2</sup> + <i>Q</i><sub>req</sub><sup>2</sup>) )</td>
+                            <td>Đảm bảo các van bán dẫn IGBT đủ khả năng chịu dòng điện tổng khi vừa phát 100% công suất tác dụng <i>P</i><sub>req</sub> vừa phát công suất phản kháng <i>Q</i><sub>req</sub> giữ điện áp.</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Đặc tính Điều tần Tĩnh (P-f Droop Control)</strong></td>
+                            <td>&Delta;<i>P</i> / <i>P</i><sub>n</sub> = &minus; (1 / <i>R</i><sub>p</sub>) &times; (&Delta;<i>f</i> / <i>f</i><sub>n</sub>)</td>
+                            <td>Xác định lượng công suất tác dụng BESS tự động bơm/hút khi tần số lưới lệch khỏi vùng chết; với độ dốc <i>R</i><sub>p</sub> = 1% &divide; 2%, tần số giảm 1% (0.5Hz) thì BESS phát 50% &divide; 100% <i>P</i><sub>n</sub>.</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Dòng phản kháng hỗ trợ sự cố (LVRT k-factor)</strong></td>
+                            <td>&Delta;<i>I</i><sub>q</sub> = <i>k</i> &times; (<i>V</i><sub>deadband</sub> &minus; <i>V</i><sub>pcc</sub>) &times; <i>I</i><sub>n</sub> &le; <i>I</i><sub>max</sub></td>
+                            <td>Khi điện áp tại điểm đấu nối rơi xuống dưới vùng chết (0.9 pu), PCS ưu tiên bơm dòng phản kháng <i>I</i><sub>q</sub> theo hệ số <i>k</i> (thường <i>k</i> = 2) để nâng đỡ điện áp lưới và kích hoạt rơle bảo vệ.</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Dòng tiền tự do của Dự án (FCFF) & Vốn chủ (FCFE)</strong></td>
+                            <td>FCFF = NI + Depr + Int &times; (1 &minus; Tax) &minus; CapEx<sub>Aug</sub><br>FCFE = NI + Depr &minus; Principal &minus; CapEx<sub>Aug</sub></td>
+                            <td>FCFF dùng để tính Project IRR (đánh giá hiệu quả nội tại của dự án độc lập với cấu trúc vay); FCFE dùng để tính Equity IRR (tỷ suất sinh lời thực tế trên phần vốn góp của Chủ đầu tư).</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Hệ số Khả năng Trả nợ (DSCR)</strong></td>
+                            <td>DSCR<sub>t</sub> = CFADS<sub>t</sub> / (Principal<sub>t</sub> + Interest<sub>t</sub>)</td>
+                            <td>Trong đó CFADS = Doanh thu &minus; O&amp;M &minus; Thuế TNDN. Các tổ chức tín dụng yêu cầu DSCR<sub>min</sub> &ge; 1.25x trong suốt thời hạn vay để đảm bảo an toàn tín dụng.</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><strong>Chi phí Quy dẫn Năng lượng Lưu trữ (LCOS)</strong></td>
+                            <td>LCOS = [ CAPEX<sub>0</sub> + &Sigma; (O&amp;M<sub>t</sub> + Aug<sub>t</sub>) / (1+WACC)<sup>t</sup> ] / [ &Sigma; <i>E</i><sub>dis,t</sub> / (1+WACC)<sup>t</sup> ]</td>
+                            <td>Quy đổi toàn bộ chi phí vòng đời dự án trên mỗi kWh điện năng thực tế xả ra tại POI; chỉ số chuẩn mực để so sánh hiệu quả giữa các công nghệ pin và chấm điểm giá đánh giá nhà thầu.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div> <!-- End Container -->
+
+<script>
+    // ====================================================
+    // 1. DỮ LIỆU CẤU HÌNH THEO MỤC TIÊU (TAB 2)
+    // ====================================================
+    const useCasesData = {
+        1: {
+            title: "MỤC TIÊU 1: SAN TẢI & KINH DOANH CHÊNH LỆCH GIÁ ĐIỆN (PEAK SHAVING / ENERGY ARBITRAGE)",
+            badge: "Ưu tiên Năng lượng (Energy-Intensive) | Chu kỳ 2 - 4 Giờ",
+            desc: "Hệ thống nạp điện năng vào giờ thấp điểm (hoặc giờ dư thừa công suất nguồn năng lượng tái tạo) và phát lên lưới vào giờ cao điểm để giảm công suất cực đại qua máy biến áp/đường dây, trì hoãn đầu tư nâng cấp trạm biến áp và tối ưu hóa chi phí mua điện theo biểu giá thời gian (TOU).",
+            specs: [
+                ["Công nghệ Pin & Làm mát", "Pin LFP (LiFePO4) chuẩn 1500VDC làm mát bằng chất lỏng (Liquid Cooling); hoặc Pin dòng chảy Vanadium (VRFB) nếu yêu cầu xả liên tục 6 - 8 giờ."],
+                ["Tỷ lệ Năng lượng / Công suất", "Thời gian xả định mức t_dis = 2.0 đến 4.0 giờ (Hệ số tốc độ xả C-rate = 0.25C đến 0.5C)."],
+                ["Cấu hình Bộ biến đổi PCS", "Cấu trúc 1 cấp biến đổi (Single-stage DC/AC) ghép nối xoay chiều (AC-Coupled) để đạt hiệu suất chuyển đổi cao nhất (~94-95%) và giảm suất đầu tư."],
+                ["Tỷ lệ Quá dung lượng PCS", "S_pcs / P_req = 1.05 đến 1.10 (Do nhiệm vụ trọng tâm là phát công suất tác dụng P)."],
+                ["Phương thức Điều khiển", "Grid-Following (GFL) vận hành ở chế độ Constant P/Q theo biểu đồ phụ tải lập lịch từ hệ thống quản lý năng lượng (EMS)."],
+                ["Chiến lược Quản trị SoC", "Khai thác toàn bộ dải trạng thái nạp hữu dụng (từ SoC_min = 8-10% đến SoC_max = 90-92%), thực hiện 1 đến 1.5 chu kỳ/ngày."]
+            ],
+            presetBtn: "dist_5mw"
+        },
+        2: {
+            title: "MỤC TIÊU 2: HỖ TRỢ & ĐIỀU CHỈNH ĐIỆN ÁP ĐỘNG (DYNAMIC VOLTAGE SUPPORT / STATCOM)",
+            badge: "Ưu tiên Công suất Phản kháng (Reactive Power-Intensive) | Chu kỳ 0.5 - 1 Giờ",
+            desc: "Hệ thống đặt tại các nút lưới điện có tỷ số R/X lớn, cuối lộ đường dây trung áp dài hoặc khu vực tập trung tỷ trọng điện mặt trời cao nhằm điều chỉnh vô cấp công suất phản kháng Q và công suất tác dụng P, giữ ổn định biên độ điện áp tại điểm đấu nối chung (PCC) và chống sụp đổ điện áp khi sự cố.",
+            specs: [
+                ["Công nghệ Pin & Làm mát", "Pin LFP dòng xả cao (1C - 2C) làm mát bằng chất lỏng. Dung lượng MWh chỉ cần vừa đủ để hỗ trợ công suất tác dụng khi quá áp/sụt áp cục bộ."],
+                ["Tỷ lệ Năng lượng / Công suất", "Thời gian xả định mức t_dis = 0.5 đến 1.0 giờ (C-rate = 1.0C đến 2.0C)."],
+                ["Cấu hình Bộ biến đổi PCS", "Bắt buộc sử dụng van bán dẫn IGBT vận hành 4 góc phần tư độc lập, tích hợp mạch băm xung điện trở xả (Chopper Resistor) bảo vệ quá áp DC-link."],
+                ["Tỷ lệ Quá dung lượng PCS", "S_pcs / P_req >= 1.25 đến 1.35 (Thiết kế dư công suất biểu kiến MVA để luôn có dự phòng công suất phản kháng Q_avail lớn ngay cả khi đang phát P)."],
+                ["Phương thức Điều khiển", "Chế độ điều khiển điện áp vòng ngoài (PV Mode), đặc tính độ dốc Q-V Droop (R_q = 2% - 10%), chế độ STATCOM thuần túy (P = 0, Q = S_max) khi pin ở trạng thái nghỉ, và chế độ ưu tiên dòng phản kháng (Q-Priority) khi xảy ra sự cố LVRT."],
+                ["Chiến lược Quản trị SoC", "Duy trì SoC trong vùng 30% - 70% để sẵn sàng vừa hút P (khi lưới quá áp do thừa điện mặt trời) vừa phát P (khi lưới sụt áp giờ cao điểm)."]
+            ],
+            presetBtn: "volt_support"
+        },
+        3: {
+            title: "MỤC TIÊU 3: ĐIỀU TẦN SƠ CẤP & QUÁN TÍNH ẢO (FREQUENCY REGULATION FCR / VIRTUAL INERTIA)",
+            badge: "Ưu tiên Tốc độ Đáp ứng Động (Power & Response-Intensive) | Chu kỳ 0.25 - 1 Giờ",
+            desc: "Hệ thống tham gia ổn định tần số tức thời (trong miền mili-giây) khi lưới điện mất cân bằng công suất nguồn - tải, cung cấp quán tính ảo để hạn chế tốc độ biến thiên tần số (RoCoF) và ngăn chặn tác động của rơle sa thải phụ tải theo tần số thấp (UFLS - ANSI 81).",
+            specs: [
+                ["Công nghệ Pin & Làm mát", "Pin LFP chuyên dụng công suất cao (High-Rate LFP) có nội trở thấp, hệ thống quản lý nhiệt chất lỏng công suất lớn do dòng điện đảo chiều nạp/xả liên tục."],
+                ["Tỷ lệ Năng lượng / Công suất", "Thời gian xả định mức t_dis = 0.25 đến 1.0 giờ (C-rate = 1.0C đến 2.0C)."],
+                ["Cấu hình Bộ biến đổi PCS", "Cấu trúc Single-stage phân tán (AC-Parallel) có tốc độ tăng giảm tải (Ramp-rate) đạt 100% công suất định mức trong thời gian < 100 - 200 mili-giây."],
+                ["Tỷ lệ Quá dung lượng PCS", "S_pcs / P_req = 1.10 đến 1.15; yêu cầu khả năng chịu quá tải ngắn hạn của van bán dẫn IGBT (120% - 150% trong 10 - 60 giây)."],
+                ["Phương thức Điều khiển", "Chế độ Tạo lưới Grid-Forming (GFM) tích hợp thuật toán Máy phát đồng bộ ảo (VSG - giải phương trình dao động Swing Equation có hằng số quán tính ảo H và hệ số cản D); hoặc chế độ Droop P-f nhạy cao (độ dốc R_p = 1% - 2%, vùng chết deadband ±0.02Hz đến ±0.05Hz)."],
+                ["Chiến lược Quản trị SoC", "Bắt buộc duy trì trạng thái nạp mục tiêu tại SoC = 50% (để có biên độ đối xứng 50% nạp khi tần số tăng và 50% xả khi tần số giảm), kèm thuật toán tự động phục hồi SoC (SoC Recovery) khi tần số nằm trong vùng chết."]
+            ],
+            presetBtn: "freq_reg"
+        },
+        4: {
+            title: "MỤC TIÊU 4: TÍCH HỢP ĐA MỤC TIÊU, LƯỚI SIÊU NHỎ & KHỞI ĐỘNG ĐEN (MULTI-USE / MICROGRID / BLACK-START)",
+            badge: "Cấu hình Toàn diện Cấp cao (Full-Capability System) | Chu kỳ 2 - 4 Giờ",
+            desc: "Hệ thống thực hiện xếp chồng doanh thu (Revenue Stacking): vừa cắt đỉnh phụ tải, vừa tham gia điều tần và giữ điện áp; đồng thời có khả năng tách đảo (Islanding) cấp điện độc lập cho phụ tải quan trọng hoặc làm nguồn điện áp tham chiếu đầu tiên để khởi động đen (Black-start) khôi phục lưới điện sau sự cố rã lưới.",
+            specs: [
+                ["Công nghệ Pin & Làm mát", "Pin LFP dung lượng lớn kết hợp làm mát chất lỏng, trang bị hệ thống cấp nguồn tự dùng độc lập (UPS / Dual-auxiliary transformer) để tự nuôi hệ thống điều khiển và làm mát khi mất điện lưới hoàn toàn."],
+                ["Tỷ lệ Năng lượng / Công suất", "Thời gian xả định mức t_dis = 2.0 đến 4.0 giờ (C-rate = 0.5C)."],
+                ["Cấu hình Bộ biến đổi PCS", "Kiến trúc phân tán AC-Parallel có dự phòng nóng N+1; khuyến nghị cấu trúc 2 cấp biến đổi (Double-stage có tầng DC/DC) để giữ ổn định tuyệt đối điện áp thanh cái DC-link ngay cả khi pin xả sâu xuống SoC 5-10%."],
+                ["Tỷ lệ Quá dung lượng PCS", "S_pcs / P_req >= 1.20 (Đủ biên độ dòng điện chịu dòng xung kích từ hóa máy biến áp Inrush current khi đóng điện đường dây khởi động đen)."],
+                ["Phương thức Điều khiển", "Bắt buộc trang bị chế độ Tạo lưới Grid-Forming (GFM - Nguồn áp điều khiển nội bộ u_out = V_ref * sin(w*t + delta)), chuyển mạch không gián đoạn (Seamless transfer) giữa chế độ nối lưới và tách đảo, kèm chức năng kiểm tra đồng bộ tự động (ANSI 25) khi hòa lưới trở lại."],
+                ["Chiến lược Quản trị SoC", "Quản trị phân bổ dung lượng theo lớp ưu tiên (Priority Partitioning): luôn giữ lại một ngưỡng dự phòng tối thiểu (ví dụ 20% - 30% SoC) dành riêng cho nhiệm vụ dự phòng sự cố hoặc khởi động đen."]
+            ],
+            presetBtn: "trans_50mw"
+        }
+    };
+
+    function selectUseCase(id) {
+        for (let i = 1; i <= 4; i++) {
+            const el = document.getElementById('uc_card_' + i);
+            if (el) el.classList.remove('active');
+        }
+        const activeCard = document.getElementById('uc_card_' + id);
+        if (activeCard) activeCard.classList.add('active');
+
+        const data = useCasesData[id];
+        const panel = document.getElementById('uc_detail_panel');
+        let rowsHtml = data.specs.map(row => `
+            <tr>
+                <td style="width:240px; font-weight:700; color:var(--secondary); background:#F8FAFC;">${row[0]}</td>
+                <td>${row[1]}</td>
+            </tr>
+        `).join('');
+
+        panel.innerHTML = `
+            <div class="card-header">
+                <div class="card-title">${data.title}</div>
+                <span class="badge badge-danger">${data.badge}</span>
+            </div>
+            <p style="margin-bottom:12px; font-size:13.5px; color:var(--text-main);"><strong>Bản chất Nghiệp vụ:</strong> ${data.desc}</p>
+            <div class="table-responsive" style="margin-bottom:14px;">
+                <table>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+                <button class="btn btn-primary" onclick="applyUseCaseToModel(${id})">Áp dụng Cấu hình này sang Mô hình Định cỡ Kỹ thuật (Tab 3) &rarr;</button>
+            </div>
+        `;
+    }
+
+    function applyUseCaseToModel(id) {
+        if (id === 1) {
+            loadPreset('dist_5mw');
+        } else if (id === 2) {
+            document.getElementById('in_P_req').value = 10.0;
+            document.getElementById('in_t_dis').value = 1.0;
+            document.getElementById('in_Q_req').value = 8.0;
+            document.getElementById('in_v_level').value = "22";
+            document.getElementById('in_bat_tech').value = "LFP";
+            onBatTechChange();
+            document.getElementById('in_k_over').value = 1.30;
+            document.getElementById('in_pcs_unit').value = "2.5";
+            document.getElementById('in_pcs_redundancy').value = "1";
+            document.getElementById('in_ctrl_mode').value = "GFL";
+            recalcAll();
+        } else if (id === 3) {
+            document.getElementById('in_P_req').value = 20.0;
+            document.getElementById('in_t_dis').value = 0.5;
+            document.getElementById('in_Q_req').value = 6.0;
+            document.getElementById('in_v_level').value = "110";
+            document.getElementById('in_bat_tech').value = "LFP";
+            onBatTechChange();
+            document.getElementById('in_k_over').value = 1.15;
+            document.getElementById('in_pcs_unit').value = "2.5";
+            document.getElementById('in_pcs_redundancy').value = "1";
+            document.getElementById('in_ctrl_mode').value = "GFM";
+            recalcAll();
+        } else if (id === 4) {
+            loadPreset('trans_50mw');
+        }
+        switchTab('tab3');
+    }
+
+    // ====================================================
+    // 2. DỮ LIỆU 3 BẢNG CHECKLIST (TAB 5, TAB 6, TAB 7)
+    // ====================================================
+    const chk1Data = [
+        {
+            id: 1,
+            group: "1. Bảo hành Năng lượng",
+            title: "Quy định Năng lượng xoay chiều hữu dụng tại điểm đấu nối (AC Useful Energy at POI)",
+            trap: "Hồ sơ mời thầu chỉ ghi dung lượng danh định (ví dụ 40 MWh) mà không chỉ rõ vị trí đo. Nhà thầu cung cấp đúng 40 MWh pin một chiều (DC Nameplate). Sau khi trừ giới hạn vận hành SoC (8-92%), tổn hao chuyển đổi RTE (88%), tự dùng làm mát và suy giảm SoH (80%), điện năng phát ra lưới thực tế chỉ đạt ~24-26 MWh, không đáp ứng yêu cầu vận hành.",
+            spec: "Quy định rõ: 'Hệ thống phải phát ra được tối thiểu đúng X MWh điện năng xoay chiều hữu dụng đo tại công tơ điểm đấu nối trung/cao áp (POI) trong một chu kỳ xả liên tục ở công suất định mức P'. Nhà thầu có trách nhiệm tự tính toán lắp đặt dư dung lượng pin DC ban đầu hoặc cam kết lộ trình bổ sung pin.",
+            criteria: "Nghiệm thu SAT thông qua đo đếm 3 chu kỳ xả đầy tải tại công tơ POI. Áp dụng chế tài bồi thường thiệt hại định trước theo dung lượng thiếu hụt (Capacity LDs) hoặc buộc bổ sung container pin miễn phí."
+        },
+        {
+            id: 2,
+            group: "2. Bảo hành Hiệu suất",
+            title: "Định nghĩa Hiệu suất khứ hồi toàn hệ thống (System RTE) bao gồm phụ tải tự dùng",
+            trap: "Nhà thầu công bố hiệu suất RTE >= 93% nhưng tính tại đầu cực một chiều (DC bus) và loại trừ điện năng tiêu thụ của hệ thống làm mát chất lỏng (Chiller/HVAC), máy biến áp và tủ điều khiển. Thực tế vận hành tiêu tốn thêm 5-7% điện năng tự dùng, làm giảm hiệu quả tài chính của dự án.",
+            spec: "Quy định công thức tính trong hợp đồng: System RTE = (Tổng điện năng xoay chiều xả tại POI) / (Tổng điện năng xoay chiều nạp tại POI + Toàn bộ điện năng xoay chiều tự dùng cấp cho HVAC, BMS, chiếu sáng trong chu kỳ). Yêu cầu System RTE >= 86% - 88% đối với công nghệ LFP.",
+            criteria: "Đo đếm đồng thời tại công tơ 2 chiều POI và công tơ nguồn tự dùng trong quá trình SAT. Áp dụng mức phạt Performance LDs cho mỗi 0.5% hiệu suất RTE thấp hơn cam kết."
+        },
+        {
+            id: 3,
+            group: "3. Công suất Biến tần PCS",
+            title: "Hệ số quá dung lượng PCS (S_pcs / P_rated >= 1.15) và khả năng làm việc 4 góc phần tư",
+            trap: "Lựa chọn bộ biến đổi PCS có công suất biểu kiến (MVA) bằng đúng công suất tác dụng (MW). Khi lưới điện yêu cầu phát công suất phản kháng Q để hỗ trợ điện áp, PCS rơi vào trạng thái bão hòa dòng điện (Current Clipping) và phải cắt giảm công suất tác dụng P.",
+            spec: "Quy định công suất biểu kiến định mức của PCS tối thiểu S_pcs >= max(1.15 * P_rated, sqrt(P^2 + Q_req^2)). Yêu cầu PCS vận hành đầy đủ 4 góc phần tư P-Q, duy trì đồng thời 100% P và tối thiểu 45% Q định mức tại nhiệt độ môi trường 45°C mà không bị suy giảm công suất.",
+            criteria: "Thử nghiệm FAT và SAT phát đồng thời P_max và Q_max liên tục trong 2 giờ. Kiểm tra chứng chỉ Type Test giới hạn nhiệt của van bán dẫn IGBT."
+        },
+        {
+            id: 4,
+            group: "4. Kiến trúc & Độ sẵn sàng",
+            title: "Kiến trúc PCS phân tán ghép song song xoay chiều (AC-Parallel Modular) & Dự phòng N+1",
+            trap: "Sử dụng cấu hình PCS tập trung công suất lớn (Centralized). Khi xảy ra sự cố trên một linh kiện bán dẫn hoặc bo mạch điều khiển, toàn bộ trạm BESS bị ngừng hoạt động (Single Point of Failure), không đảm bảo độ tin cậy cung cấp điện.",
+            spec: "Yêu cầu cấu trúc phân tán gồm nhiều module PCS độc lập ghép song song phía xoay chiều, trang bị thiết bị đóng cắt bảo vệ riêng cho từng nhánh. Áp dụng tiêu chuẩn dự phòng N+1 và cam kết độ sẵn sàng hệ thống (System Availability) >= 98.5%/năm.",
+            criteria: "Thử nghiệm SAT ngắt 1 module PCS khi đang vận hành định mức; các module còn lại tự động nhận giá trị đặt mới và bù công suất trong thời gian < 500 ms. Áp dụng chế tài Availability LDs hàng năm."
+        },
+        {
+            id: 5,
+            group: "5. Điện áp DC & SoC thấp",
+            title: "Duy trì 100% công suất định mức P và Q tại vùng trạng thái nạp thấp (SoC = 10% - 15%)",
+            trap: "Trong cấu hình Single-stage, khi pin xả xuống vùng SoC 15-20%, điện áp một chiều của chuỗi pin sụt giảm thấp hơn giá trị đỉnh điện áp xoay chiều (V_dc < V_ac_peak). Bộ biến đổi PCS không thể duy trì điều chế PWM và tự động ngừng phát sớm, làm mất khả năng khai thác 15-20% dung lượng pin.",
+            spec: "Quy định: 'Hệ thống phải duy trì khả năng phát 100% công suất tác dụng P và phản kháng Q định mức trên toàn bộ dải SoC hữu dụng từ 90% xuống tới 10%'. Nhà thầu phải đồng bộ dải điện áp làm việc của PCS với đặc tuyến xả của chuỗi pin hoặc sử dụng cấu trúc 2 cấp (Double-stage DC/DC).",
+            criteria: "Thử nghiệm SAT xả liên tục ở 100% P từ SoC 90% về SoC 10%; kiểm tra khả năng duy trì công suất P và Q tại mốc SoC = 12%."
+        },
+        {
+            id: 6,
+            group: "6. Phần mềm Điều khiển",
+            title: "Bản quyền vĩnh viễn các chế độ điều khiển: Droop P-f, Q-V, PV Mode, STATCOM & Phục hồi SoC",
+            trap: "Nhà thầu chỉ cung cấp phần mềm điều khiển ở chế độ công suất cố định (Constant P/Q). Khi đơn vị điều độ yêu cầu kích hoạt điều tần sơ cấp Droop P-f, điều áp PV Mode hoặc vận hành STATCOM, nhà thầu yêu cầu chi phí mua bổ sung bản quyền phần mềm (License).",
+            spec: "Quy định giá hợp đồng trọn gói đã bao gồm bản quyền vĩnh viễn cho toàn bộ chế độ vận hành của PCS/PPC/EMS: Constant P/Q, Voltage Control (PV), STATCOM (P=0, Q=S_max), Droop P-f (độ dốc 1-5%), Droop Q-V (2-10%) và thuật toán tự phục hồi trạng thái nạp (SoC Recovery).",
+            criteria: "Kiểm tra kích hoạt thực tế từng chế độ trên hệ thống HMI/SCADA của trạm trong giai đoạn nghiệm thu SAT."
+        },
+        {
+            id: 7,
+            group: "7. Tuân thủ Grid Code",
+            title: "Khả năng vượt qua sự cố FRT (LVRT/HVRT), hệ số k-factor & Bơm dòng thứ tự nghịch",
+            trap: "Khi lưới điện xảy ra sự cố ngắn mạch thoáng qua, biến tần tự động cắt khỏi lưới hoặc chỉ bơm dòng 3 pha đối xứng làm dâng điện áp trên các pha không sự cố, dẫn đến không đáp ứng Quy định hệ thống điện (Grid Code) và không được phép đóng điện thương mại.",
+            spec: "Yêu cầu tuân thủ đặc tuyến LVRT/HVRT (duy trì kết nối khi điện áp sụt xuống 0.2 pu trong tối thiểu 150 ms), kích hoạt ưu tiên dòng phản kháng (Q-Priority) với hệ số k-factor chỉnh định từ 0 đến 10 (mặc định k=2). Bắt buộc trang bị bộ điều khiển kép bơm dòng thứ tự nghịch (Negative Sequence Injection) và mạch Chopper xả quá áp DC-link.",
+            criteria: "Kiểm tra chứng chỉ Type Test từ phòng thí nghiệm độc lập (DNV, TÜV, UL) và thử nghiệm bơm tín hiệu thứ cấp bằng hợp bộ Omicron CMC tại hiện trường."
+        },
+        {
+            id: 8,
+            group: "8. Bảo vệ & Điều áp Lưới",
+            title: "Phối hợp bảo vệ chống mù rơle quá dòng (Blinding) & Chống nhảy nấc phân áp (Runaway OLTC)",
+            trap: "Dòng điện ngắn mạch của BESS bị giới hạn ở mức 1.1 - 1.5 In làm rơle quá dòng (50/51) không nhạy tác động. Đồng thời, dòng công suất xả ngược làm mạch bù sụt áp đường dây (LDC) của bộ điều áp dưới tải (OLTC) tại TBA hiểu sai và hạ nấc liên tục gây sụt áp lưới phân phối.",
+            spec: "Phạm vi cung cấp EPC phải bao gồm: Rơle kỹ thuật số bảo vệ khoảng cách (21), bảo vệ so lệch (87) hoặc quá dòng có hướng/kiểm soát điện áp (67/51V); giải pháp nâng cấp bộ điều khiển OLTC hỗ trợ dòng công suất 2 chiều (Bidirectional Controller) hoặc tích hợp khóa liên động qua SCADA.",
+            criteria: "Thẩm định báo cáo tính toán chỉnh định rơle trên phần mềm chuyên dụng (ETAP/DIgSILENT) và nghiệm thu liên động thực tế tại trạm."
+        },
+        {
+            id: 9,
+            group: "9. Quản lý Nhiệt (TMS)",
+            title: "Hệ thống làm mát bằng chất lỏng (Liquid Cooling) đảm bảo độ đồng đều nhiệt độ Cell <= 3.0°C",
+            trap: "Sử dụng hệ thống làm mát bằng không khí cưỡng bức (Forced Air) cho các container mật độ năng lượng cao làm chênh lệch nhiệt độ giữa các vị trí cell pin lên tới 6-8°C. Các cell làm việc ở nhiệt độ cao bị suy giảm dung lượng nhanh, làm giới hạn dung lượng của toàn bộ chuỗi nối tiếp.",
+            spec: "Quy định bắt buộc sử dụng công nghệ làm mát bằng chất lỏng trực tiếp qua tấm trao đổi nhiệt (Cold Plate Liquid Cooling). Cam kết độ chênh lệch nhiệt độ giữa các tế bào pin bất kỳ trong hệ thống (Cell-to-cell Delta T) <= 3.0°C ở chế độ vận hành định mức.",
+            criteria: "Trích xuất dữ liệu cảm biến nhiệt độ của BMS trong suốt quá trình thử nghiệm đầy tải tại FAT và SAT."
+        },
+        {
+            id: 10,
+            group: "10. An toàn PCCC",
+            title: "Hệ thống PCCC đa lớp chống thoát nhiệt (Thermal Runaway) & Trách nhiệm nghiệm thu PCCC",
+            trap: "Hệ thống PCCC thiết kế theo tiêu chuẩn nhà xưởng thông thường không xử lý được khí dễ cháy thoát ra từ cell pin Lithium và không đủ điều kiện được cơ quan Cảnh sát PCCC cấp văn bản nghiệm thu, làm đình trệ việc đưa công trình vào sử dụng.",
+            spec: "Thiết kế theo tiêu chuẩn NFPA 855 và UL 9540A gồm 3 cấp bảo vệ: (1) Cảm biến phát hiện sớm khí thoát nhiệt (CO, H2, VOC) kết hợp quạt hút và van xả áp chống nổ (Deflagration Venting); (2) Hệ thống chữa cháy khí sạch/aerosol tự động; (3) Hệ thống đường ống phun sương nước làm mát cô lập cháy lan. Nhà thầu EPC chịu trách nhiệm trọn gói thủ tục thẩm duyệt và nghiệm thu PCCC.",
+            criteria: "Văn bản nghiệm thu PCCC của cơ quan Công an PCCC có thẩm quyền là điều kiện tiên quyết để thanh toán mốc hoàn thành công trình."
+        },
+        {
+            id: 11,
+            group: "11. An toàn Truyền thông",
+            title: "Chế độ an toàn khi mất tín hiệu điều khiển (Fail-safe: Go to Zero) & An ninh mạng IEC 62443",
+            trap: "Khi đứt cáp quang hoặc mất kết nối giữa hệ thống điều khiển trung tâm (EMS) và PCS, biến tần giữ nguyên lệnh phát công suất cuối cùng (Hold Mode), gây nguy cơ quá tải thiết bị hoặc phát công suất vào phần lưới điện đang tách đảo.",
+            spec: "Quy định cấu hình Fail-safe mặc định: Khi mất kết nối truyền thông từ EMS/PPC vượt quá thời gian chỉnh định (ví dụ 1.0 giây), PCS tự động giảm dần công suất về 0 MW theo độ dốc an toàn ('Go to Zero'). Hệ thống mạng điều khiển phải tuân thủ tiêu chuẩn an ninh mạng IEC 62443 và xuất bản ghi sự cố định dạng COMTRADE.",
+            criteria: "Thử nghiệm ngắt kết nối cáp truyền thông khi hệ thống đang phát công suất định mức trong giai đoạn SAT để kiểm tra đặc tính tự giảm tải."
+        },
+        {
+            id: 12,
+            group: "12. Mô hình Hệ thống điện",
+            title: "Nghĩa vụ bàn giao Mô hình toán học (ETAP, PSS/E, PSCAD) ngay trong Hồ sơ dự thầu",
+            trap: "Sau khi ký hợp đồng EPC, nhà thầu chậm trễ hoặc từ chối cung cấp mô hình toán học động của PCS vì lý do bảo mật công nghệ của hãng sản xuất (OEM), làm bế tắc quá trình thẩm định thỏa thuận đấu nối với đơn vị vận hành lưới điện.",
+            spec: "Quy định điều kiện bắt buộc trong HSMT: Nhà thầu phải bàn giao bộ mô hình toán học đã được kiểm chứng (Validated Generic & User-defined Models) chạy trên các phần mềm ETAP, PSS/E, DIgSILENT và PSCAD kèm theo tài liệu 'Grid Support & Protection Manual' của đúng dòng thiết bị chào thầu.",
+            criteria: "Kiểm tra tính hội tụ và khả năng mô phỏng của file mô hình ngay trong giai đoạn đánh giá kỹ thuật Hồ sơ dự thầu."
+        }
+    ];
+
+    const chk2Data = [
+        {
+            id: 1,
+            group: "Tiêu chí Tiên quyết",
+            title: "Quy định tiêu chuẩn Nhà sản xuất Tier-1 và Năng lực tài chính (Bankability)",
+            trap: "Nếu HSMT không có bộ lọc năng lực sản xuất chuyên ngành, các đơn vị thương mại hoặc xưởng lắp ráp nhỏ lẻ sẽ chào giá thấp để trúng thầu, tiềm ẩn rủi ro phá sản hoặc không có khả năng thực hiện nghĩa vụ bảo hành dung lượng 10-15 năm.",
+            spec: "Quy định tiêu chí Đạt/Không đạt: Nhà sản xuất tế bào pin (Cell OEM) và bộ biến đổi (PCS OEM) phải thuộc danh sách BloombergNEF Tier-1 Energy Storage Providers trong tối thiểu 4 quý gần nhất, hoặc có tối thiểu 02 dự án BESS quy mô tương đương đã vận hành thương mại ổn định trên lưới điện tối thiểu 02 năm.",
+            criteria: "Đối chiếu danh sách công bố chính thức của BNEF và biên bản nghiệm thu vận hành thương mại (COD) của các dự án tương tự."
+        },
+        {
+            id: 2,
+            group: "Cấu trúc Hợp đồng",
+            title: "Lựa chọn cấu trúc Tổng thầu trọn gói (Turnkey EPC Wrap) thay vì chia nhỏ gói thầu thiết bị",
+            trap: "Khi tách riêng gói thầu mua Pin, gói thầu mua PCS và gói thầu lắp đặt - tích hợp EMS, nếu xảy ra sự cố cháy nổ, sụt giảm hiệu suất hoặc lỗi giao thức truyền thông, các nhà thầu sẽ đùn đẩy trách nhiệm cho nhau (Interface Risk).",
+            spec: "Áp dụng mô hình Hợp đồng EPC trọn gói (Single-point Responsibility Wrap): Tổng thầu EPC chịu trách nhiệm toàn diện về tính tương thích điện - điều khiển giữa BMS, PCS, EMS, MBA và bảo lãnh toàn bộ các chỉ tiêu hiệu năng tại điểm đấu nối AC POI.",
+            criteria: "Quy định rõ trong Điều khoản Chung và Điều khoản Cụ thể của Hợp đồng EPC theo mẫu FIDIC Silver Book / Yellow Book."
+        },
+        {
+            id: 3,
+            group: "Phương pháp Đánh giá",
+            title: "Áp dụng phương pháp 'Giá đánh giá theo Chi phí Vòng đời' (LCOS Evaluated Bid Price)",
+            trap: "Nếu chấm thầu theo phương pháp 'Giá dự thầu thấp nhất', nhà thầu chào cấu hình hiệu suất RTE thấp (84%) và pin suy giảm nhanh sẽ thắng nhà thầu chào thiết bị cao cấp có RTE cao (89%), gây thiệt hại hàng chục tỷ đồng tiền điện tổn thất trong 15 năm vận hành.",
+            spec: "Thiết lập công thức Giá đánh giá trong HSMT: P_eval = P_capex + NPV(Chi phí điện năng tổn thất do chênh lệch RTE trong 15 năm) + NPV(Chi phí bổ sung pin Augmentation và O&M trọn đời). Nhà thầu có P_eval thấp nhất mới được xếp hạng thứ nhất về tài chính.",
+            criteria: "Áp dụng trực tiếp trong Mục Tiêu chuẩn Đánh giá về Tài chính - Thương mại của Hồ sơ mời thầu."
+        },
+        {
+            id: 4,
+            group: "Chế tài Hợp đồng (LDs)",
+            title: "Thiết lập công thức định lượng cho 3 nhóm Bồi thường Thiệt hại Định trước (Liquidated Damages)",
+            trap: "Hợp đồng chỉ ghi chung chung 'nhà thầu phải đảm bảo hiệu suất và tiến độ' mà không có mức khấu trừ tiền cụ thể cho từng phần trăm suy giảm, dẫn đến không có cơ sở pháp lý để thu hồi tiền bảo lãnh khi thiết bị hoạt động kém hiệu quả.",
+            spec: "Quy định cụ thể 3 biểu thức phạt trong Hợp đồng: (1) Delay LDs: phạt 0.1% giá trị hợp đồng/ngày chậm COD; (2) Performance LDs: phạt X triệu VNĐ cho mỗi 0.5% RTE hoặc mỗi 1% công suất thiếu hụt tại SAT; (3) Availability LDs: phạt Y triệu VNĐ cho mỗi 0.5% độ sẵn sàng năm thấp hơn 98.5%.",
+            criteria: "Gắn trực tiếp với Bảo lãnh thực hiện hợp đồng (10%) và Bảo lãnh bảo hành (5% - 10%) giữ tại Ngân hàng."
+        },
+        {
+            id: 5,
+            group: "Bảo hành Dài hạn",
+            title: "Ràng buộc Hợp đồng Bảo dưỡng & Đảm bảo Dung lượng Dài hạn (LTSA / Capacity Warranty)",
+            trap: "Thời hạn bảo hành xây lắp tiêu chuẩn thường chỉ kéo dài 24 tháng, trong khi rủi ro suy giảm dung lượng pin đột biến thường xuất hiện từ năm thứ 4 đến năm thứ 10.",
+            spec: "Yêu cầu nhà thầu chào kèm gói Bảo hành dung lượng mở rộng (Extended Capacity Warranty) tối thiểu 10 năm kèm biểu đồ cam kết SoH từng năm (Yearly Minimum SoH Curve), đảm bảo bằng thư bảo lãnh ngân hàng hoặc quỹ dự phòng bảo hành.",
+            criteria: "Kiểm tra định kỳ dung lượng xả thực tế hàng năm (Annual Capacity Test) để đối chiếu với đường cong bảo hành."
+        },
+        {
+            id: 6,
+            group: "Điều kiện Môi trường",
+            title: "Quy định Nhiệt độ Môi trường Thiết kế Cực đại (Ambient Temperature Derating Threshold)",
+            trap: "Nhà thầu thiết kế hệ thống làm mát theo điều kiện tiêu chuẩn (25°C - 35°C). Khi vận hành vào mùa hè tại Việt Nam (nhiệt độ ngoài trời tại sân trạm đạt 40°C - 43°C), PCS và Pin tự động cắt giảm 20-30% công suất để bảo vệ quá nhiệt đúng vào giờ cao điểm cần phát đỉnh.",
+            spec: "Quy định trong Spec: 'Toàn bộ hệ thống BESS (Container Pin, PCS, MBA) lắp đặt ngoài trời phải duy trì phát 100% công suất định mức P và Q liên tục ở nhiệt độ môi trường bên ngoài lên tới 42°C (và không bị ngắt bảo vệ ở 45°C), độ ẩm 95%, cấp bảo vệ vỏ tủ tối thiểu IP55 / chống ăn mòn C4-C5'.",
+            criteria: "Kiểm tra bảng tính chọn công suất lạnh (Cooling Capacity Calculation) và đường cong suy giảm nhiệt độ (Thermal Derating Curve) của PCS."
+        },
+        {
+            id: 7,
+            group: "Vật tư Dự phòng",
+            title: "Quy định Danh mục Vật tư Dự phòng Chiến lược tại Trạm (Mandatory Spare Parts)",
+            trap: "Khi xảy ra hư hỏng bo mạch kích mở IGBT, quạt làm mát, cảm biến khí hoặc cầu chì DC tốc độ cao, việc đặt hàng nhập khẩu đơn lẻ mất từ 8 đến 16 tuần, làm gián đoạn vận hành trạm.",
+            spec: "Yêu cầu giá dự thầu phải bao gồm gói Vật tư dự phòng bắt buộc bàn giao tại kho của Chủ đầu tư (tối thiểu 2% - 3% số lượng module pin, module công suất IGBT, bo mạch điều khiển PCS/BMS, contactor DC, cầu chì bán dẫn và cảm biến PCCC).",
+            criteria: "Kiểm đếm và nghiệm thu danh mục vật tư dự phòng trước khi ký biên bản nghiệm thu bàn giao công trình (PAC)."
+        },
+        {
+            id: 8,
+            group: "Đo đếm & Ranh giới",
+            title: "Xác lập Ranh giới Đo đếm Điện năng và Tổn thất Máy biến áp / Cáp trung thế",
+            trap: "Tranh chấp giữa Chủ đầu tư và Nhà thầu khi nghiệm thu SAT do không thống nhất vị trí đặt thiết bị đo đếm chuẩn (đo tại đầu ra hạ áp 0.69kV của PCS hay đo tại thanh cái trung/cao áp 22kV/110kV sau máy biến áp).",
+            spec: "Quy định rõ điểm tham chiếu nghiệm thu toàn bộ thông số công suất (MW, MVAr), năng lượng hữu dụng (MWh) và hiệu suất (RTE) là tại Điểm Đấu Nối (Point of Interconnection - POI) phía cao áp/trung áp sau máy biến áp nâng áp, sử dụng công tơ cấp chính xác 0.2S.",
+            criteria: "Sơ đồ nguyên lý đo đếm (Metering Single Line Diagram) phải được đính kèm trong bản vẽ HSMT."
+        },
+        {
+            id: 9,
+            group: "Đào tạo & Chuyển giao",
+            title: "Yêu cầu Chuyển giao Phần mềm Chẩn đoán Kỹ thuật, Mật khẩu Quản trị & Khóa Đào tạo",
+            trap: "Sau khi hết thời hạn bảo hành, nhà thầu khóa quyền truy cập cấu hình sâu vào EMS/BMS/PCS, buộc Chủ đầu tư phải thuê chuyên gia của hãng với chi phí cao mỗi khi cần thay đổi tham số cài đặt hoặc thay thế module.",
+            spec: "Bắt buộc nhà thầu bàn giao toàn bộ tài khoản quản trị cấp cao (Engineering/Admin Access Level), phần mềm công cụ chẩn đoán lỗi (Diagnostic Tools), tài liệu bản vẽ hoàn công chi tiết và tổ chức đào tạo cấp chứng chỉ vận hành - bảo trì cho kỹ sư của Chủ đầu tư.",
+            criteria: "Biên bản bàn giao khóa bản quyền phần mềm, mã truy cập và hoàn thành khóa đào tạo trước khi thanh toán đợt cuối."
+        },
+        {
+            id: 10,
+            group: "Môi trường & Thu hồi",
+            title: "Quy định Trách nhiệm Thu hồi và Xử lý Pin cuối vòng đời (End-of-Life Recycling / EPR)",
+            trap: "Khi kết thúc vòng đời dự án hoặc khi thay thế các module pin hỏng, Chủ đầu tư phải gánh chịu chi phí xử lý chất thải nguy hại rất lớn nếu không quy định trước trách nhiệm của nhà cung cấp.",
+            spec: "Yêu cầu nhà thầu đính kèm phương án thu hồi, tái chế pin thải bỏ tuân thủ quy định pháp luật về bảo vệ môi trường (Trách nhiệm mở rộng của nhà sản xuất - EPR) và cam kết giá trị thu hồi (Salvage Value) hoặc nghĩa vụ vận chuyển xử lý.",
+            criteria: "Hồ sơ năng lực pháp lý về xử lý môi trường và cam kết thu hồi trong Hợp đồng EPC."
+        }
+    ];
+
+    const chk3Data = [
+        {
+            id: 1,
+            group: "Thẩm định Hiệu suất",
+            title: "Phát hiện sai lệch khi Nhà thầu chào Hiệu suất RTE ở cấp độ Cell/DC thay vì System AC RTE",
+            trap: "Nhà thầu điền vào bảng thông số đảm bảo (GTP) mức RTE = 93.5% nhưng ghi chú nhỏ ở cuối trang là 'đo tại DC rack và không bao gồm phụ tải tự dùng'. Nếu Tổ chuyên gia không phát hiện, nhà thầu này sẽ được chấm điểm kỹ thuật và tài chính cao một cách bất hợp lý.",
+            spec: "Yêu cầu Nhà thầu làm rõ và nộp Bảng tính cân bằng tổn thất năng lượng chi tiết (Loss & Auxiliary Power Breakdown) qua từng khâu: Tổn hao nạp/xả pin DC -> Tổn hao cáp DC -> Tổn hao PCS -> Tổn hao MBA -> Điện năng tiêu thụ của Chiller/HVAC trong 24 giờ.",
+            criteria: "Nếu hiệu suất sau khi quy đổi về AC POI (đã trừ tự dùng) thấp hơn ngưỡng tối thiểu của HSMT (ví dụ < 86%) -> Đánh giá Không đạt kỹ thuật."
+        },
+        {
+            id: 2,
+            group: "Thẩm định Lão hóa Pin",
+            title: "Kiểm tra tính xác thực của Đường cong suy giảm dung lượng (Degradation Curve)",
+            trap: "Nhà thầu đính kèm bảng cam kết độ suy giảm dung lượng tuyến tính đều đặn (ví dụ 1.2%/năm trong suốt 15 năm). Về bản chất điện hóa, pin Lithium luôn suy giảm nhanh hơn trong 1-2 năm đầu (khoảng 3% - 4% do quá trình hình thành lớp màng SEI ổn định), sau đó mới giảm chậm lại.",
+            spec: "Yêu cầu Nhà thầu cung cấp Báo cáo kết quả thử nghiệm lão hóa chu kỳ và lão hóa lịch (Cycle & Calendar Aging Test Report) của chính mã cell pin chào thầu do phòng thí nghiệm độc lập xác nhận ở đúng mức C-rate và nhiệt độ vận hành của dự án.",
+            criteria: "Đối chiếu mã hiệu Cell (Cell Model Number) trên báo cáo thử nghiệm phải trùng khớp 100% với mã cell trong bảng chào kỹ thuật."
+        },
+        {
+            id: 3,
+            group: "Thẩm định Điều kiện Bảo hành",
+            title: "Rà soát các điều kiện giới hạn loại trừ bảo hành (Warranty Exclusions / Small Print)",
+            trap: "Trong phụ lục bảo hành của Nhà thầu cài cắm các điều kiện phi thực tế như: 'Bảo hành ngay lập tức hết hiệu lực nếu nhiệt độ trung bình của pin vượt quá 25°C, hoặc nếu thời gian pin ở mức SoC > 80% vượt quá 4 giờ/ngày, hoặc độ xả sâu DoD > 75%'.",
+            spec: "Tổ chuyên gia phải rà soát toàn bộ văn bản điều kiện bảo hành (Warranty Terms & Conditions). Yêu cầu Nhà thầu ký xác nhận điều khoản bảo hành có hiệu lực hoàn toàn với chế độ vận hành thực tế đã nêu trong HSMT (ví dụ: DoD = 84%, nhiệt độ môi trường ngoài trời 42°C).",
+            criteria: "Nhà thầu từ chối gỡ bỏ các điều kiện loại trừ trái với yêu cầu vận hành của HSMT -> Đánh giá Hồ sơ dự thầu không đáp ứng."
+        },
+        {
+            id: 4,
+            group: "Thẩm định Công suất PCS",
+            title: "Kiểm tra Biểu đồ Khả năng Phát P-Q (Capability Curve) theo Nhiệt độ và Điện áp",
+            trap: "Catalogue của PCS ghi công suất cực đại là 2.75 MVA, nhưng chỉ đạt được ở nhiệt độ môi trường 30°C và điện áp lưới chuẩn 1.0 pu. Khi nhiệt độ lên tới 40°C - 45°C hoặc khi điện áp lưới sụt xuống 0.9 pu, công suất PCS bị suy giảm còn 2.2 MVA.",
+            spec: "Kiểm tra đồ thị P-Q (Capability Curve) và đồ thị Suy giảm công suất theo nhiệt độ (Temperature Derating Curve) trong tài liệu kỹ thuật của PCS. Xác minh tại mốc 40°C - 45°C và điện áp biến thiên ±10%, PCS vẫn phải đạt đủ công suất biểu kiến S_spec yêu cầu.",
+            criteria: "Công suất định mức thực tế tại nhiệt độ thiết kế 40°C-45°C phải >= S_spec trong HSMT."
+        },
+        {
+            id: 5,
+            group: "Thẩm định Mô hình Động",
+            title: "Chạy kiểm tra thực tế các File Mô hình Mô phỏng (ETAP / PSS/E / PSCAD)",
+            trap: "Nhà thầu nộp các file mô hình rỗng, file mẫu mặc định chưa biên dịch tham số thực của dự án, hoặc thiếu các file thư viện liên kết động (.dll) để đối phó với yêu cầu nộp hồ sơ của HSMT.",
+            spec: "Tổ chuyên gia hoặc Tư vấn thẩm định mở trực tiếp các file mô hình do Nhà thầu nộp trên phần mềm PSS/E, ETAP và PSCAD; chạy thử nghiệm bài toán trào lưu công suất và bài toán ngắn mạch 3 pha/1 pha để kiểm tra tính hội tụ và đáp ứng dòng phản kháng LVRT.",
+            criteria: "Mô hình báo lỗi không hội tụ hoặc không phản ánh đúng đặc tính kỹ thuật của thiết bị -> Yêu cầu làm rõ/bổ sung trong thời hạn quy định hoặc loại bỏ."
+        },
+        {
+            id: 6,
+            group: "Thẩm định Sản lượng Bảo hành",
+            title: "Quy đổi cam kết 'Số chu kỳ (Cycles)' sang 'Tổng điện năng xả lũy kế (Lifetime Throughput MWh)'",
+            trap: "Nhà thầu ghi thời hạn bảo hành là '10 năm hoặc 6.000 chu kỳ hoặc 120.000 MWh tùy điều kiện nào đến trước'. Với hệ thống 40 MWh chạy 1 chu kỳ/ngày (14.600 MWh/năm), chỉ sau 8.2 năm (3.000 chu kỳ) đã chạm trần 120.000 MWh và hết hạn bảo hành.",
+            spec: "Kiểm tra công thức tính Tổng sản lượng điện năng xả cam kết trọn đời (Guaranteed Lifetime Energy Throughput). Giá trị này phải lớn hơn hoặc bằng tổng điện năng xả dự kiến trong toàn bộ thời hạn bảo hành theo mô hình vận hành của Chủ đầu tư.",
+            criteria: "Throughput cam kết >= Tổng sản lượng xả lũy kế tính toán trong bảng dòng tiền kỹ thuật."
+        },
+        {
+            id: 7,
+            group: "Thẩm định Điện áp Chuỗi Pin",
+            title: "Kiểm tra sự tương thích giữa Điện áp Cắt xả của Chuỗi Pin và Dải Điện áp MPPT/DC của PCS",
+            trap: "Nhà thầu ghép nối tiếp số lượng module pin quá ít khiến điện áp chuỗi pin khi xả xuống SoC 15% tụt xuống mức 920 VDC, trong khi bộ PCS đầu ra 690 VAC yêu cầu điện áp DC tối thiểu để phát đủ công suất là 980 VDC.",
+            spec: "Kiểm tra phép tính: V_string_min (tại SoC = 10%) = Số cell nối tiếp * V_cell_min (khoảng 2.85V). Giá trị V_string_min này bắt buộc phải cao hơn Điện áp DC tối thiểu (V_dc_min_full_power) của bộ biến đổi PCS ở chế độ phát 100% P và Q.",
+            criteria: "Nếu V_string_min < V_dc_min_full_power (đối với cấu hình Single-stage) -> Thiết kế lỗi, không thể khai thác hết dung lượng pin."
+        },
+        {
+            id: 8,
+            group: "Thẩm định Hệ thống PCCC",
+            title: "Kiểm tra tính hợp lệ của Báo cáo Thử nghiệm UL 9540A và Khả năng Thẩm duyệt tại Việt Nam",
+            trap: "Nhà thầu nộp chứng chỉ UL 9540A của một dòng sản phẩm cũ (ví dụ loại cell 100Ah làm mát gió) trong khi thiết bị chào thầu thực tế là container cell 314Ah làm mát chất lỏng; hoặc sử dụng bình khí chữa cháy không nằm trong danh mục được phép kiểm định tại Việt Nam.",
+            spec: "Đối chiếu Báo cáo thử nghiệm UL 9540A cấp độ Unit/Installation phải đúng với cấu hình Rack và Container chào thầu. Đồng thời kiểm tra năng lực của nhà thầu phụ PCCC trong nước đảm nhận việc lập hồ sơ thẩm duyệt theo QCVN 06:2022/BXD.",
+            criteria: "Chứng chỉ thử nghiệm phải khớp đúng chủng loại cell/module/rack đề xuất trong HSDT."
+        },
+        {
+            id: 9,
+            group: "Thẩm định Rơle & OLTC",
+            title: "Rà soát Khối lượng Thiết bị Bảo vệ Rơle và Tủ điều khiển trong Phạm vi Cung cấp BoP",
+            trap: "Trong bảng tiên lượng chào giá (BOQ), nhà thầu lược bỏ các rơle bảo vệ khoảng cách (21), so lệch đường dây (87L), quá dòng có hướng (67) và hạng mục nâng cấp tủ điều khiển OLTC để giảm giá chào thầu.",
+            spec: "Kiểm tra chi tiết Bảng khối lượng và mã hiệu thiết bị nhị thứ (Secondary Equipment List) trong HSDT. Đảm bảo đầy đủ số lượng và chức năng rơle bảo vệ theo đúng yêu cầu kỹ thuật chống mù bảo vệ và chống Runaway OLTC.",
+            criteria: "Yêu cầu nhà thầu bổ sung làm rõ và cam kết cung cấp đủ trong giá trọn gói EPC nếu phát hiện thiếu sót."
+        },
+        {
+            id: 10,
+            group: "Thẩm định Tiến độ & Cáp",
+            title: "Đánh giá tính khả thi của Tiến độ Cung cấp Thiết bị Chính và Tiết diện Cáp lực DC",
+            trap: "Nhà thầu cam kết tiến độ rất ngắn (4-5 tháng) nhưng không có thư xác nhận giữ chỗ sản xuất (Slot Reservation) từ nhà máy sản xuất Máy biến áp 110kV và Nhà máy Pin; hoặc chọn tiết diện cáp DC quá nhỏ gây sụt áp và phát nhiệt lớn khi pin xả ở vùng điện áp thấp.",
+            spec: "Kiểm tra Thư cam kết tiến độ giao hàng từ các nhà sản xuất OEM chính (Pin, PCS, MBA). Kiểm tra bảng tính chọn cáp DC tại dòng điện cực đại I_dc_max = P_max / V_string_min (khi pin gần cạn).",
+            criteria: "Tiến độ tổng thể và tính toán nhiệt cáp lực phải đáp ứng tiêu chuẩn IEC 60364 / IEC 60502."
+        }
+    ];
+
+    let chk1State = new Array(chk1Data.length).fill(false);
+    let chk2State = new Array(chk2Data.length).fill(false);
+    let chk3State = new Array(chk3Data.length).fill(false);
+
+    function renderChecklistTable(prefix, dataArr, stateArr, labelName) {
+        const tbody = document.getElementById(prefix + '_tbody');
+        if (!tbody) return;
+        tbody.innerHTML = dataArr.map((item, idx) => `
+            <tr class="chk-row ${stateArr[idx] ? 'checked' : ''}">
+                <td style="text-align:center; vertical-align:middle;">
+                    <input type="checkbox" class="chk-box" ${stateArr[idx] ? 'checked' : ''} onchange="onToggleCheck('${prefix}', ${idx}, this.checked)">
+                </td>
+                <td style="text-align:center; font-weight:700;">${item.id}</td>
+                <td>
+                    <span class="badge badge-info" style="margin-bottom:3px;">${item.group}</span>
+                    <div style="font-weight:700; color:var(--secondary);">${item.title}</div>
+                </td>
+                <td style="background:${stateArr[idx] ? 'transparent' : '#FFFBEB'}; color:#744210;">${item.trap}</td>
+                <td style="font-weight:500;">${item.spec}</td>
+                <td><span class="badge badge-danger" style="margin-bottom:3px;">Tiêu chí & Chế tài</span><br>${item.criteria}</td>
+            </tr>
+        `).join('');
+
+        const done = stateArr.filter(Boolean).length;
+        const total = dataArr.length;
+        const pct = Math.round((done / total) * 100);
+        const bar = document.getElementById(prefix + '_progress');
+        if (bar) {
+            bar.style.width = Math.max(12, pct) + "%";
+            bar.innerText = `Đã kiểm soát: ${done} / ${total} ${labelName} (${pct}%)`;
+        }
+    }
+
+    function onToggleCheck(prefix, idx, isChecked) {
+        if (prefix === 'chk1') { chk1State[idx] = isChecked; renderChecklistTable('chk1', chk1Data, chk1State, 'Hạng mục'); }
+        if (prefix === 'chk2') { chk2State[idx] = isChecked; renderChecklistTable('chk2', chk2Data, chk2State, 'Khuyến cáo'); }
+        if (prefix === 'chk3') { chk3State[idx] = isChecked; renderChecklistTable('chk3', chk3Data, chk3State, 'Điểm thẩm định'); }
+    }
+
+    function toggleChecks(prefix, state) {
+        if (prefix === 'chk1') { chk1State.fill(state); renderChecklistTable('chk1', chk1Data, chk1State, 'Hạng mục'); }
+        if (prefix === 'chk2') { chk2State.fill(state); renderChecklistTable('chk2', chk2Data, chk2State, 'Khuyến cáo'); }
+        if (prefix === 'chk3') { chk3State.fill(state); renderChecklistTable('chk3', chk3Data, chk3State, 'Điểm thẩm định'); }
+    }
+
+    // ====================================================
+    // 3. CHUYỂN TAB & CẬP NHẬT SƠ ĐỒ 4 TRỤC (TAB 1)
+    // ====================================================
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById(tabId);
+        if (target) target.classList.add('active');
+        const idx = parseInt(tabId.replace('tab', '')) - 1;
+        const btns = document.querySelectorAll('.tab-btn');
+        if (btns[idx]) btns[idx].classList.add('active');
+    }
+
+    function updateArchGuide() {
+        const coupling = document.getElementById('ax_coupling').value;
+        const conv = document.getElementById('ax_conversion').value;
+        const ctrl = document.getElementById('ax_control').value;
+        const dist = document.getElementById('ax_dist').value;
+
+        const visual = document.getElementById('arch_visual');
+        const prosBox = document.getElementById('arch_pros');
+        const consBox = document.getElementById('arch_cons');
+
+        let dcdcHtml = conv === 'Double'
+            ? `<div class="arch-node highlight"><h4>Bộ biến đổi DC/DC</h4><p>Ổn định áp DC-link<br>Tách biệt từng Rack pin</p></div><div class="arch-arrow">&harr;</div>`
+            : ``;
+
+        let pcsTitle = dist === 'Modular' ? 'Cụm Module PCS Phân tán' : 'Bộ PCS Tập trung (Central)';
+        let pcsSub = ctrl === 'GFM' ? 'Chế độ: Grid-Forming (VSG Tạo lưới)' : 'Chế độ: Grid-Following (PLL Bám lưới)';
+        let couplingNode = coupling === 'DC'
+            ? `<div class="arch-node"><h4>Thanh cái DC Chung</h4><p>Ghép nối trực tiếp PV + Pin phía một chiều</p></div><div class="arch-arrow">&harr;</div>`
+            : ``;
+
+        visual.innerHTML = `
+            <div class="arch-node">
+                <h4>Hệ thống Pin (DC)</h4>
+                <p>${dist === 'Modular' ? 'Phân nhánh theo từng String độc lập' : 'Đấu song song vào DC Bus chung'}</p>
+            </div>
+            <div class="arch-arrow">&harr;</div>
+            ${dcdcHtml}
+            ${couplingNode}
+            <div class="arch-node highlight">
+                <h4>${pcsTitle}</h4>
+                <p>${pcsSub}</p>
+            </div>
+            <div class="arch-arrow">&harr;</div>
+            <div class="arch-node">
+                <h4>MBA & Thanh cái AC</h4>
+                <p>${coupling === 'AC' ? 'Ghép nối AC-Coupled linh hoạt tại trạm' : 'Đầu ra AC tổng hợp'}</p>
+            </div>
+            <div class="arch-arrow">&harr;</div>
+            <div class="arch-node">
+                <h4>Điểm Đấu nối (POI)</h4>
+                <p>Điều phối bởi PPC / EMS theo Grid Code</p>
+            </div>
+        `;
+
+        let pros = [];
+        let cons = [];
+
+        if (coupling === 'AC') {
+            pros.push("<strong>AC-Coupled:</strong> Thuận lợi tích hợp vào trạm biến áp hiện hữu, vận hành độc lập giữa BESS và nguồn phát khác, điều khiển P/Q tại điểm đấu nối linh hoạt.");
+            cons.push("<strong>AC-Coupled:</strong> Qua nhiều cấp biến đổi AC-DC-AC khi nạp từ nguồn cục bộ, tổn hao chuyển đổi cao hơn khoảng 1-2% so với ghép nối phía DC.");
+        } else {
+            pros.push("<strong>DC-Coupled:</strong> Nạp trực tiếp từ điện mặt trời sang Pin trên thanh cái một chiều, giảm số cấp biến đổi, thu hồi được phần năng lượng PV vượt định mức Inverter.");
+            cons.push("<strong>DC-Coupled:</strong> Đòi hỏi thuật toán phối hợp điều khiển điện áp DC phức tạp, tính linh hoạt thấp khi lắp đặt cải tạo tại các trạm biến áp độc lập.");
+        }
+
+        if (conv === 'Single') {
+            pros.push("<strong>Single-stage:</strong> Hiệu suất chuyển đổi tại PCS cao (~94-95%), giảm chi phí đầu tư ban đầu do không sử dụng tầng biến đổi DC/DC trung gian.");
+            cons.push("<strong>Single-stage:</strong> Điện áp DC biến thiên trực tiếp theo trạng thái sạc SoC của pin; khi SoC xuống thấp (< 15%), điện áp DC giảm làm hạn chế khả năng phát công suất P và Q.");
+        } else {
+            pros.push("<strong>Double-stage:</strong> Duy trì điện áp DC-link cố định bất kể pin xả sâu xuống SoC 5%, loại bỏ hiện tượng dòng điện tuần hoàn giữa các chuỗi pin không đồng nhất.");
+            cons.push("<strong>Double-stage:</strong> Suất đầu tư PCS tăng khoảng 10-15% và hiệu suất khứ hồi RTE toàn hệ thống giảm khoảng 1.5% do tổn hao trên tầng biến đổi DC/DC.");
+        }
+
+        if (ctrl === 'GFL') {
+            pros.push("<strong>Grid-Following (GFL):</strong> Sử dụng cấu trúc điều khiển nguồn dòng theo khung tọa độ dq tiêu chuẩn, chi phí hợp lý, vận hành ổn định tại các nút lưới điện khỏe (SCR >= 2.0).");
+            cons.push("<strong>Grid-Following (GFL):</strong> Phụ thuộc vào mạch vòng khóa pha PLL; có nguy cơ mất ổn định tại khu vực lưới yếu (SCR < 1.5), không có khả năng khởi động đen hay vận hành tách đảo độc lập.");
+        } else {
+            pros.push("<strong>Grid-Forming (GFM):</strong> Vận hành như nguồn áp điều khiển nội bộ, cung cấp quán tính ảo (VSG) hạn chế RoCoF, làm việc ổn định ở lưới điện yếu (SCR < 1.2) và hỗ trợ khởi động đen (Black-start).");
+            cons.push("<strong>Grid-Forming (GFM):</strong> Đòi hỏi thuật toán giới hạn dòng sự cố tốc độ cao và biên độ dự trữ dòng bán dẫn IGBT lớn hơn (suất đầu tư PCS cao hơn khoảng 6-10%).");
+        }
+
+        if (dist === 'Modular') {
+            pros.push("<strong>AC-Parallel Modular:</strong> Độ sẵn sàng cao; khi 1 module PCS gặp sự cố sẽ được máy cắt nhánh cô lập tự động, các module còn lại tiếp tục duy trì vận hành trạm.");
+            cons.push("<strong>AC-Parallel Modular:</strong> Đòi hỏi bộ điều khiển cấp trạm (PPC) có tốc độ xử lý nhanh để phân bổ công suất đồng đều và ngăn ngừa dòng tuần hoàn phản kháng.");
+        } else {
+            pros.push("<strong>Centralized PCS:</strong> Giảm số lượng thiết bị đóng cắt phía hạ áp, gọn nhẹ về mặt bố trí cho các trạm quy mô công suất lớn.");
+            cons.push("<strong>Centralized PCS:</strong> Tồn tại điểm sự cố đơn lẻ (Single Point of Failure - hỏng PCS trung tâm gây ngừng toàn bộ trạm) và phát sinh tổn hao do lệch nội trở giữa các dãy pin đấu song song.");
+        }
+
+        prosBox.innerHTML = `<h4 style="color:var(--secondary); margin-bottom:5px;">Ưu điểm Kỹ thuật - Kinh tế của Cấu hình đang chọn:</h4><ul style="padding-left:18px;">` + pros.map(p => `<li style="margin-bottom:3px;">${p}</li>`).join('') + `</ul>`;
+        consBox.innerHTML = `<h4 style="color:#975A16; margin-bottom:5px;">Lưu ý Giới hạn Kỹ thuật & Ràng buộc trong HSMT:</h4><ul style="padding-left:18px;">` + cons.map(c => `<li style="margin-bottom:3px;">${c}</li>`).join('') + `</ul>`;
+    }
+
+    // ====================================================
+    // 4. ĐỊNH CỠ KỸ THUẬT & MÔ HÌNH TÀI CHÍNH (TAB 3, 4, 9)
+    // ====================================================
+    function onBatTechChange() {
+        const tech = document.getElementById('in_bat_tech').value;
+        if (tech === 'LFP') {
+            document.getElementById('in_soc_max').value = 92;
+            document.getElementById('in_soc_min').value = 8;
+            document.getElementById('in_rte').value = 88.0;
+            document.getElementById('in_deg_rate').value = 2.0;
+            document.getElementById('in_soh_eol').value = 80;
+            document.getElementById('in_cost_bat').value = 3500;
+        } else if (tech === 'NMC') {
+            document.getElementById('in_soc_max').value = 90;
+            document.getElementById('in_soc_min').value = 10;
+            document.getElementById('in_rte').value = 89.5;
+            document.getElementById('in_deg_rate').value = 2.6;
+            document.getElementById('in_soh_eol').value = 75;
+            document.getElementById('in_cost_bat').value = 4100;
+        } else if (tech === 'VRFB') {
+            document.getElementById('in_soc_max').value = 98;
+            document.getElementById('in_soc_min').value = 5;
+            document.getElementById('in_rte').value = 72.0;
+            document.getElementById('in_deg_rate').value = 0.3;
+            document.getElementById('in_soh_eol').value = 95;
+            document.getElementById('in_cost_bat').value = 5600;
+        } else if (tech === 'NAION') {
+            document.getElementById('in_soc_max').value = 95;
+            document.getElementById('in_soc_min').value = 5;
+            document.getElementById('in_rte').value = 84.0;
+            document.getElementById('in_deg_rate').value = 2.2;
+            document.getElementById('in_soh_eol').value = 80;
+            document.getElementById('in_cost_bat').value = 3100;
+        }
+        recalcAll();
+    }
+
+    function onTopologyChange() {
+        const topo = document.getElementById('in_pcs_topo').value;
+        let socMin = parseFloat(document.getElementById('in_soc_min').value);
+        let rte = parseFloat(document.getElementById('in_rte').value);
+        let costPcs = parseFloat(document.getElementById('in_cost_pcs').value);
+
+        if (topo === 'DOUBLE') {
+            document.getElementById('in_soc_min').value = Math.max(5, socMin - 5);
+            document.getElementById('in_rte').value = (rte - 1.5).toFixed(1);
+            document.getElementById('in_cost_pcs').value = Math.round(costPcs * 1.12);
+        } else {
+            document.getElementById('in_soc_min').value = Math.min(15, socMin + 5);
+            document.getElementById('in_rte').value = (rte + 1.5).toFixed(1);
+            document.getElementById('in_cost_pcs').value = Math.round(costPcs / 1.12);
+        }
+        recalcAll();
+    }
+
+    function loadPreset(presetName) {
+        if (presetName === 'dist_5mw') {
+            document.getElementById('in_P_req').value = 5.0;
+            document.getElementById('in_t_dis').value = 2.0;
+            document.getElementById('in_Q_req').value = 2.0;
+            document.getElementById('in_v_level').value = "22";
+            document.getElementById('in_bat_tech').value = "LFP";
+            onBatTechChange();
+            document.getElementById('in_k_over').value = 1.15;
+            document.getElementById('in_pcs_unit').value = "1.25";
+            document.getElementById('in_pcs_redundancy').value = "1";
+            document.getElementById('in_ctrl_mode').value = "GFL";
+            document.getElementById('in_life').value = 15;
+        } else if (presetName === 'trans_50mw') {
+            document.getElementById('in_P_req').value = 50.0;
+            document.getElementById('in_t_dis').value = 2.0;
+            document.getElementById('in_Q_req').value = 20.0;
+            document.getElementById('in_v_level').value = "110";
+            document.getElementById('in_bat_tech').value = "LFP";
+            onBatTechChange();
+            document.getElementById('in_k_over').value = 1.15;
+            document.getElementById('in_pcs_unit').value = "3.45";
+            document.getElementById('in_pcs_redundancy').value = "1";
+            document.getElementById('in_ctrl_mode').value = "GFM";
+            document.getElementById('in_life').value = 15;
+        } else if (presetName === 'vrfb_long') {
+            document.getElementById('in_P_req').value = 20.0;
+            document.getElementById('in_t_dis').value = 6.0;
+            document.getElementById('in_Q_req').value = 8.0;
+            document.getElementById('in_v_level').value = "110";
+            document.getElementById('in_bat_tech').value = "VRFB";
+            onBatTechChange();
+            document.getElementById('in_k_over').value = 1.15;
+            document.getElementById('in_pcs_unit').value = "2.5";
+            document.getElementById('in_pcs_redundancy').value = "1";
+            document.getElementById('in_life').value = 20;
+            document.getElementById('in_cycles').value = 1.5;
+        }
+        recalcAll();
+    }
+
+    function calcIRR(cfArray) {
+        let low = -0.5;
+        let high = 1.5;
+        let mid = 0;
+        for (let iter = 0; iter < 80; iter++) {
+            mid = (low + high) / 2;
+            let npv = 0;
+            for (let t = 0; t < cfArray.length; t++) {
+                npv += cfArray[t] / Math.pow(1 + mid, t);
+            }
+            if (npv > 0) low = mid;
+            else high = mid;
+        }
+        return mid * 100;
+    }
+
+    function fmtNum(val, decimals = 0) {
+        if (!isFinite(val)) return "N/A";
+        return val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function recalcAll() {
+        // 1. Tham số Kỹ thuật
+        const P_req = parseFloat(document.getElementById('in_P_req').value) || 1;
+        const t_dis = parseFloat(document.getElementById('in_t_dis').value) || 1;
+        const Q_req = parseFloat(document.getElementById('in_Q_req').value) || 0;
+        const V_level = parseFloat(document.getElementById('in_v_level').value) || 22;
+        const bat_tech = document.getElementById('in_bat_tech').value;
+
+        const soc_max = (parseFloat(document.getElementById('in_soc_max').value) || 90) / 100;
+        const soc_min = (parseFloat(document.getElementById('in_soc_min').value) || 10) / 100;
+        const delta_soc = Math.max(0.2, soc_max - soc_min);
+
+        const rte = (parseFloat(document.getElementById('in_rte').value) || 88) / 100;
+        const deg_rate = (parseFloat(document.getElementById('in_deg_rate').value) || 2.0) / 100;
+        const soh_eol = (parseFloat(document.getElementById('in_soh_eol').value) || 80) / 100;
+        const aug_mode = document.getElementById('in_aug_mode').value;
+
+        const pcs_topo = document.getElementById('in_pcs_topo').value;
+        const k_over = parseFloat(document.getElementById('in_k_over').value) || 1.15;
+        const pcs_unit = parseFloat(document.getElementById('in_pcs_unit').value) || 2.5;
+        const pcs_red = parseInt(document.getElementById('in_pcs_redundancy').value) || 0;
+        const ctrl_mode = document.getElementById('in_ctrl_mode').value;
+
+        // 2. Tính toán Định cỡ Kỹ thuật
+        const E_useful = P_req * t_dis;
+        const E_bol = E_useful / (delta_soc * rte);
+        const E_eol = E_bol / soh_eol;
+
+        const E_install = (aug_mode === 'OVERBUILD') ? E_eol : E_bol;
+        const N_cont = Math.ceil(E_install / 3.72);
+        const C_rate = P_req / E_install;
+
+        const S_calc = Math.sqrt(P_req * P_req + Q_req * Q_req);
+        const S_spec = Math.max(S_calc, P_req * k_over);
+        const N_pcs_base = Math.ceil(S_spec / pcs_unit);
+        const N_pcs_total = N_pcs_base + pcs_red;
+        const S_installed = N_pcs_total * pcs_unit;
+
+        const Q_avail = Math.sqrt(Math.max(0, S_spec * S_spec - P_req * P_req));
+        const I_nom = (S_spec * 1000) / (Math.sqrt(3) * V_level);
+        const I_sc_max = 1.25 * I_nom;
+
+        // Cập nhật UI Tab 3
+        document.getElementById('out_E_useful').innerText = fmtNum(E_useful, 2) + " MWh";
+        document.getElementById('out_E_useful_sub').innerText = `${fmtNum(P_req, 1)} MW x ${fmtNum(t_dis, 1)} giờ tại POI ${V_level}kV`;
+
+        document.getElementById('out_E_installed').innerText = fmtNum(E_install, 2) + " MWh";
+        document.getElementById('out_E_installed_sub').innerText = `Hệ số quy đổi DC/AC: ${(E_install / E_useful).toFixed(2)}x (${N_cont} Cont)`;
+
+        document.getElementById('out_S_installed').innerText = fmtNum(S_installed, 2) + " MVA";
+        document.getElementById('out_S_installed_sub').innerText = `${N_pcs_total} Module x ${pcs_unit} MVA (${pcs_red ? 'Có N+1' : 'Chuẩn N'})`;
+
+        document.getElementById('tb_E_useful').innerText = fmtNum(E_useful, 2);
+        document.getElementById('tb_delta_soc').innerText = fmtNum(delta_soc * 100, 1) + "%";
+        document.getElementById('tb_E_bol').innerText = fmtNum(E_bol, 2);
+        document.getElementById('tb_E_eol').innerText = fmtNum(E_eol, 2);
+        document.getElementById('tb_N_cont').innerText = fmtNum(N_cont, 0);
+        document.getElementById('tb_Crate').innerText = C_rate.toFixed(2) + " C";
+        document.getElementById('tb_Crate_note').innerText = C_rate <= 0.5
+            ? "Nằm trong vùng vận hành tiêu chuẩn (<= 0.5C), đảm bảo tuổi thọ chu kỳ cao"
+            : "Tốc độ xả cao (> 0.5C): Yêu cầu làm mát chất lỏng lưu lượng lớn và kiểm tra sụt áp phân cực";
+
+        document.getElementById('tb_S_calc').innerText = fmtNum(S_calc, 2);
+        document.getElementById('tb_S_spec').innerText = fmtNum(S_spec, 2);
+        document.getElementById('tb_N_pcs').innerText = fmtNum(N_pcs_total, 0);
+        document.getElementById('tb_N_pcs_note').innerText = `Tổng công suất PCS lắp đặt: ${fmtNum(S_installed, 2)} MVA (${N_pcs_base} vận hành + ${pcs_red} dự phòng)`;
+        document.getElementById('tb_Q_avail').innerText = fmtNum(Q_avail, 2);
+        document.getElementById('tb_I_sc').innerText = fmtNum(I_sc_max, 0);
+        document.getElementById('tb_I_sc_note').innerText = `Quy đổi phía ${V_level}kV (I_nom = ${fmtNum(I_nom, 0)}A). Cần trang bị bảo vệ 21/87/67 do dòng sự cố thấp`;
+
+        document.getElementById('tech_advisory_box').innerHTML = `
+            <strong>Khuyến nghị Kỹ thuật Tổng hợp đưa vào Hồ sơ mời thầu (Spec):</strong><br>
+            &bull; <strong>Quy mô Hệ thống Pin:</strong> Để đảm bảo sản lượng xả hữu dụng <strong>${fmtNum(E_useful, 1)} MWh</strong> tại thanh cái ${V_level}kV, HSMT cần quy định dung lượng pin một chiều lắp đặt tối thiểu <strong>${fmtNum(E_install, 2)} MWh DC</strong> (tương đương ${N_cont} container 20ft chuẩn 1500VDC làm mát chất lỏng).<br>
+            &bull; <strong>Cấu hình Hệ thống Biến đổi PCS:</strong> Trang bị <strong>${N_pcs_total} module PCS x ${pcs_unit} MVA</strong> (tổng công suất lắp đặt <strong>${fmtNum(S_installed, 2)} MVA</strong>) ghép song song phía xoay chiều (AC-Parallel), điều khiển theo phương thức <strong>${ctrl_mode === 'GFM' ? 'Grid-Forming (Tạo lưới & Quán tính ảo VSG)' : 'Grid-Following kèm Droop P-f, Q-V & LVRT'}</strong>. Cấu hình này cho phép trạm phát đồng thời <strong>${fmtNum(P_req, 1)} MW</strong> và <strong>${fmtNum(Q_avail, 2)} MVAr</strong> mà không bị giới hạn dòng điện.
+        `;
+
+        // 3. Tính toán Tài chính & Hệ số DSCR (Tab 4)
+        const unit_bat = parseFloat(document.getElementById('in_cost_bat').value) || 3500;
+        let unit_pcs = parseFloat(document.getElementById('in_cost_pcs').value) || 1900;
+        if (ctrl_mode === 'GFM') unit_pcs *= 1.06;
+
+        const bop_pct = (parseFloat(document.getElementById('in_bop_pct').value) || 22) / 100;
+        const om_pct = (parseFloat(document.getElementById('in_om_pct').value) || 1.8) / 100;
+
+        const life = parseInt(document.getElementById('in_life').value) || 15;
+        const debt_pct = (parseFloat(document.getElementById('in_debt_pct').value) || 70) / 100;
+        const int_rate = (parseFloat(document.getElementById('in_int_rate').value) || 8.0) / 100;
+        const tenor = parseInt(document.getElementById('in_tenor').value) || 10;
+        const wacc = (parseFloat(document.getElementById('in_wacc').value) || 9.0) / 100;
+        const tax_rate = (parseFloat(document.getElementById('in_tax').value) || 20) / 100;
+
+        const cycles = parseFloat(document.getElementById('in_cycles').value) || 1.0;
+        const days = parseFloat(document.getElementById('in_days').value) || 350;
+        const spread = parseFloat(document.getElementById('in_spread').value) || 2400;
+        const ancil_unit = parseFloat(document.getElementById('in_ancillary').value) || 550;
+        const esc_rate = (parseFloat(document.getElementById('in_esc').value) || 2.0) / 100;
+
+        const capex_bat = E_install * unit_bat;
+        const capex_pcs = S_installed * unit_pcs;
+        const capex_bop = (capex_bat + capex_pcs) * bop_pct;
+        const capex_total = capex_bat + capex_pcs + capex_bop;
+
+        const debt_init = capex_total * debt_pct;
+        const equity_init = capex_total - debt_init;
+        const aug_year = Math.min(8, Math.floor(life / 2));
+        const aug_cost = (aug_mode === 'AUG') ? (E_bol * unit_bat * 0.30) : 0;
+
+        document.getElementById('cap_bat_qty').innerText = `${fmtNum(E_install, 2)} MWh (${N_cont} Container)`;
+        document.getElementById('cap_bat_val').innerText = fmtNum(capex_bat, 0);
+        document.getElementById('cap_bat_pct').innerText = ((capex_bat / capex_total) * 100).toFixed(1) + "%";
+
+        document.getElementById('cap_pcs_qty').innerText = `${fmtNum(S_installed, 2)} MVA (${N_pcs_total} Module)`;
+        document.getElementById('cap_pcs_val').innerText = fmtNum(capex_pcs, 0);
+        document.getElementById('cap_pcs_pct').innerText = ((capex_pcs / capex_total) * 100).toFixed(1) + "%";
+
+        document.getElementById('cap_bop_qty').innerText = `${(bop_pct * 100).toFixed(0)}% Thiết bị chính`;
+        document.getElementById('cap_bop_val').innerText = fmtNum(capex_bop, 0);
+        document.getElementById('cap_bop_pct').innerText = ((capex_bop / capex_total) * 100).toFixed(1) + "%";
+
+        document.getElementById('cap_tot_qty').innerText = `${fmtNum(P_req, 1)} MW / ${fmtNum(E_useful, 1)} MWh POI`;
+        document.getElementById('cap_tot_val').innerText = fmtNum(capex_total, 0);
+        document.getElementById('cap_aug_note').innerText = aug_mode === 'AUG'
+            ? `Dự phòng chi phí Augmentation (Năm ${aug_year}): ${fmtNum(aug_cost, 0)} Tr.VNĐ`
+            : `Đã Overbuild pin ngay từ Năm 0 (Không phát sinh chi phí bổ sung pin giữa kỳ)`;
+
+        let fcffArr = [-capex_total];
+        let fcfeArr = [-equity_init];
+        let npv_fcff = -capex_total;
+        let pv_cost_lcos = capex_total;
+        let pv_energy_mwh = 0;
+        let cum_fcff = -capex_total;
+        let payback_yr = life;
+        let payback_found = false;
+        let min_dscr = 99.0;
+
+        let tbodyHtml = `
+            <tr style="font-weight:700; background:#FFF5F5;">
+                <td>Năm 0</td>
+                <td class="num-col">100.0%</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">0</td>
+                <td class="num-col">-</td>
+                <td class="num-col" style="color:var(--danger);">(${fmtNum(capex_total, 0)})</td>
+                <td class="num-col" style="color:var(--danger);">(${fmtNum(equity_init, 0)})</td>
+            </tr>
+        `;
+
+        const annual_depr = capex_total / life;
+        const annual_prin = tenor > 0 ? (debt_init / tenor) : 0;
+
+        for (let yr = 1; yr <= life; yr++) {
+            let eff_yr = (aug_mode === 'AUG' && yr > aug_year) ? (yr - aug_year) : (yr - 1);
+            let soh = Math.max(0.70, 1 - eff_yr * deg_rate * (cycles / 1.0));
+            if (aug_mode === 'OVERBUILD') {
+                soh = Math.min(1.0, (E_install * (1 - (yr - 1) * deg_rate)) / E_bol);
+            }
+
+            const energy_mwh = E_useful * days * cycles * soh;
+            const esc_factor = Math.pow(1 + esc_rate, yr - 1);
+
+            const rev_arb = (energy_mwh * spread / 1000) * esc_factor;
+            const rev_anc = (P_req * ancil_unit) * esc_factor;
+            const total_rev = rev_arb + rev_anc;
+
+            const opex = (capex_total * om_pct) * Math.pow(1 + esc_rate * 0.8, yr - 1);
+            const rem_debt = (yr <= tenor) ? Math.max(0, debt_init - (yr - 1) * annual_prin) : 0;
+            const interest = rem_debt * int_rate;
+            const principal = (yr <= tenor) ? annual_prin : 0;
+            const debt_service = interest + principal;
+
+            const ebt = total_rev - opex - annual_depr - interest;
+            const tax = Math.max(0, ebt * tax_rate);
+            const net_income = ebt - tax;
+
+            const aug_yr_cost = (yr === aug_year) ? aug_cost : 0;
+
+            // CFADS = EBITDA - Tax = Total_Rev - OPEX - Tax
+            const cfads = total_rev - opex - tax;
+            let dscr_val = "-";
+            if (yr <= tenor && debt_service > 0) {
+                const dscr = cfads / debt_service;
+                if (dscr < min_dscr) min_dscr = dscr;
+                dscr_val = dscr.toFixed(2) + "x";
+            }
+
+            const fcff = net_income + annual_depr + interest * (1 - tax_rate) - aug_yr_cost;
+            const fcfe = net_income + annual_depr - principal - aug_yr_cost;
+
+            fcffArr.push(fcff);
+            fcfeArr.push(fcfe);
+
+            const df = Math.pow(1 + wacc, yr);
+            npv_fcff += fcff / df;
+            pv_cost_lcos += (opex + aug_yr_cost) / df;
+            pv_energy_mwh += energy_mwh / df;
+
+            let prev_cum = cum_fcff;
+            cum_fcff += fcff;
+            if (!payback_found && cum_fcff >= 0 && fcff > 0) {
+                payback_yr = (yr - 1) + Math.abs(prev_cum) / fcff;
+                payback_found = true;
+            }
+
+            tbodyHtml += `
+                <tr>
+                    <td><strong>Năm ${yr}</strong></td>
+                    <td class="num-col">${(soh * 100).toFixed(1)}%</td>
+                    <td class="num-col">${fmtNum(energy_mwh, 0)}</td>
+                    <td class="num-col">${fmtNum(total_rev, 0)}</td>
+                    <td class="num-col">${fmtNum(opex, 0)}</td>
+                    <td class="num-col">${fmtNum(annual_depr, 0)}</td>
+                    <td class="num-col">${fmtNum(interest, 0)}</td>
+                    <td class="num-col">${fmtNum(tax, 0)}</td>
+                    <td class="num-col">${fmtNum(principal, 0)}</td>
+                    <td class="num-col" style="${aug_yr_cost > 0 ? 'color:var(--danger);font-weight:700;' : ''}">${fmtNum(aug_yr_cost, 0)}</td>
+                    <td class="num-col">${fmtNum(cfads, 0)}</td>
+                    <td class="num-col" style="font-weight:700; color:${dscr_val !== '-' && parseFloat(dscr_val) < 1.25 ? 'var(--danger)' : 'var(--secondary)'};">${dscr_val}</td>
+                    <td class="num-col" style="color:${fcff >= 0 ? 'var(--secondary)' : 'var(--danger)'};">${fmtNum(fcff, 0)}</td>
+                    <td class="num-col" style="color:${fcfe >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtNum(fcfe, 0)}</td>
+                </tr>
+            `;
+        }
+
+        document.getElementById('cf_tbody').innerHTML = tbodyHtml;
+
+        const proj_irr = calcIRR(fcffArr);
+        const eq_irr = debt_pct < 0.95 ? calcIRR(fcfeArr) : proj_irr;
+        const lcos = pv_energy_mwh > 0 ? ((pv_cost_lcos * 1000) / pv_energy_mwh) : 0;
+        if (min_dscr > 50) min_dscr = 0;
+
+        document.getElementById('kpi_capex').innerText = fmtNum(capex_total / 1000, 1) + " Tỷ";
+        document.getElementById('kpi_capex_sub').innerText = `Vốn chủ: ${fmtNum(equity_init / 1000, 1)} Tỷ | Vay: ${fmtNum(debt_init / 1000, 1)} Tỷ`;
+
+        document.getElementById('kpi_irr').innerText = `${proj_irr.toFixed(1)}% / ${eq_irr.toFixed(1)}%`;
+        document.getElementById('kpi_irr_sub').innerText = proj_irr >= (wacc * 100)
+            ? `Khả thi (Vượt WACC ${(wacc * 100).toFixed(1)}%)`
+            : `Cảnh báo: Project IRR thấp hơn WACC`;
+
+        const npv_ty = npv_fcff / 1000;
+        document.getElementById('kpi_npv').innerText = (npv_ty >= 0 ? "+" : "") + fmtNum(npv_ty, 1) + " Tỷ";
+        document.getElementById('kpi_npv').style.color = npv_ty >= 0 ? "var(--success)" : "var(--danger)";
+        document.getElementById('kpi_payback').innerText = payback_found
+            ? `Hoàn vốn giản đơn: ${payback_yr.toFixed(1)} năm`
+            : `Chưa hoàn vốn trong ${life} năm`;
+
+        document.getElementById('kpi_lcos').innerText = fmtNum(lcos, 0) + " đ/kWh";
+        document.getElementById('kpi_dscr_box').innerText = debt_init > 0
+            ? `DSCR min: ${min_dscr.toFixed(2)}x (${min_dscr >= 1.25 ? 'Đạt chuẩn vay' : 'Cần giảm tỷ lệ vay'})`
+            : `100% Vốn chủ sở hữu`;
+
+        // 5. Đồng bộ sang Báo cáo Tóm tắt Khả thi A4 (Tab 9)
+        const projName = document.getElementById('in_proj_name') ? document.getElementById('in_proj_name').value : "Dự án Đầu tư Hệ thống BESS";
+        document.getElementById('rp_proj_name').innerText = projName;
+        document.getElementById('rp_v_level').innerText = V_level + " kV";
+        document.getElementById('rp_life').innerText = life + " Năm";
+        document.getElementById('rp_scale').innerText = `${fmtNum(P_req, 1)} MW / ${fmtNum(E_useful, 1)} MWh`;
+        document.getElementById('rp_tech_sub').innerText = `Công nghệ: ${bat_tech} | C-rate: ${C_rate.toFixed(2)}C`;
+        document.getElementById('rp_capex').innerText = fmtNum(capex_total / 1000, 1) + " Tỷ VNĐ";
+        document.getElementById('rp_capex_sub').innerText = `Vốn chủ: ${fmtNum(equity_init / 1000, 1)} Tỷ | Vay: ${fmtNum(debt_init / 1000, 1)} Tỷ`;
+        document.getElementById('rp_irr').innerText = `${proj_irr.toFixed(1)}% / ${eq_irr.toFixed(1)}%`;
+        document.getElementById('rp_npv_sub').innerText = `NPV: ${(npv_ty >= 0 ? "+" : "")}${fmtNum(npv_ty, 1)} Tỷ VNĐ (WACC ${(wacc*100).toFixed(1)}%)`;
+        document.getElementById('rp_lcos').innerText = fmtNum(lcos, 0) + " VNĐ/kWh";
+        document.getElementById('rp_dscr_sub').innerText = `DSCR min: ${min_dscr.toFixed(2)}x | Hoàn vốn: ${payback_found ? payback_yr.toFixed(1) + ' năm' : 'N/A'}`;
+
+        document.getElementById('rp_e_install').innerText = `${fmtNum(E_install, 2)} MWh (${N_cont} Container 20ft)`;
+        document.getElementById('rp_soc_rte').innerText = `SoC: ${(soc_min*100).toFixed(0)}% - ${(soc_max*100).toFixed(0)}% | System RTE: ${(rte*100).toFixed(1)}%`;
+        document.getElementById('rp_pcs_cfg').innerText = `${fmtNum(S_installed, 2)} MVA (${N_pcs_total} Module x ${pcs_unit} MVA, ${pcs_red ? 'có N+1' : 'chuẩn N'})`;
+        document.getElementById('rp_ctrl_topo').innerText = `${ctrl_mode === 'GFM' ? 'Grid-Forming (VSG)' : 'Grid-Following (PLL)'} | ${pcs_topo === 'DOUBLE' ? 'Double-stage DC/DC' : 'Single-stage AC'}`;
+        document.getElementById('rp_q_avail').innerText = `±${fmtNum(Q_avail, 2)} MVAr (Đáp ứng đồng thời 100% P)`;
+        document.getElementById('rp_aug_str').innerText = aug_mode === 'AUG' ? `Đầu tư BOL + Bổ sung Pin Năm ${aug_year}` : `Overbuild ngay từ đầu cho EOL`;
+
+        document.getElementById('rp_cost_bat').innerText = `${fmtNum(capex_bat, 0)} Triệu VNĐ (${((capex_bat/capex_total)*100).toFixed(1)}%)`;
+        document.getElementById('rp_cost_pcs').innerText = `${fmtNum(capex_pcs, 0)} Triệu VNĐ (${((capex_pcs/capex_total)*100).toFixed(1)}%)`;
+        document.getElementById('rp_cost_bop').innerText = `${fmtNum(capex_bop, 0)} Triệu VNĐ (${((capex_bop/capex_total)*100).toFixed(1)}%)`;
+        document.getElementById('rp_cost_om_aug').innerText = `O&M: ${fmtNum(capex_total * om_pct, 0)} Tr.đ/năm | Aug: ${fmtNum(aug_cost, 0)} Tr.đ`;
+
+        document.getElementById('rp_conclusion_box').innerHTML = `
+            <strong>Đánh giá Khả thi Tổng quát:</strong> Với quy mô <strong>${fmtNum(P_req, 1)} MW / ${fmtNum(E_useful, 1)} MWh</strong> tại cấp điện áp ${V_level}kV, dự án có Hiện giá thuần <strong>NPV = ${(npv_ty >= 0 ? "+" : "")}${fmtNum(npv_ty, 1)} Tỷ VNĐ</strong>, Tỷ suất sinh lời nội bộ <strong>Project IRR = ${proj_irr.toFixed(1)}%</strong> (${proj_irr >= wacc*100 ? 'lớn hơn' : 'nhỏ hơn'} chi phí vốn WACC ${(wacc*100).toFixed(1)}%) và Hệ số trả nợ tối thiểu <strong>DSCR min = ${min_dscr.toFixed(2)}x</strong> (${min_dscr >= 1.25 ? 'đáp ứng' : 'chưa đáp ứng'} ngưỡng an toàn tín dụng 1.25x). Chi phí quy dẫn năng lượng lưu trữ đạt <strong>LCOS = ${fmtNum(lcos, 0)} VNĐ/kWh</strong>.
+        `;
+    }
+
+    window.onload = function() {
+        updateArchGuide();
+        selectUseCase(1);
+        recalcAll();
+        renderChecklistTable('chk1', chk1Data, chk1State, 'Hạng mục');
+        renderChecklistTable('chk2', chk2Data, chk2State, 'Khuyến cáo');
+        renderChecklistTable('chk3', chk3Data, chk3State, 'Điểm thẩm định');
+    };
+</script>
+
+</body>
+</html>
